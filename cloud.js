@@ -16,7 +16,7 @@
   function loadScript(src) {
     return new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = () => reject(new Error('Não foi possível carregar ' + src)); document.body.appendChild(s); });
   }
-  async function loadApp() { await loadScript('app.js'); await loadScript('dispatch.js'); await loadScript('features.js'); clearTimeout(loadingTimer); document.body.classList.remove('cloud-locked'); root().hidden = true; }
+  async function loadApp() { await loadScript('app.js'); await loadScript('dispatch.js'); await loadScript('features.js'); await loadScript('whatsapp.js'); clearTimeout(loadingTimer); document.body.classList.remove('cloud-locked'); root().hidden = true; }
 
   if (new URLSearchParams(location.search).has('offline') || (CFG && (!CFG.url || !CFG.key))) { loadApp().catch((e) => console.error(e)); return; }
   if (!window.supabase || !CFG || !MAP) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:24px">Falha ao carregar a camada de nuvem.</p>'); return; }
@@ -65,6 +65,39 @@
       const { data, error } = await sb.from('courier_locations').select('latitude,longitude,accuracy_m,captured_at').eq('courier_id', courierId).order('captured_at', { ascending: false }).limit(Math.min(500, Math.max(1, Number(limit) || 120)));
       if (error) throw error;
       return (data || []).reverse().map((row) => ({ lat: row.latitude, lng: row.longitude, accuracy: row.accuracy_m || 0, at: row.captured_at }));
+    },
+    // Caixa de entrada do WhatsApp: leitura pelo Supabase (RLS da loja); a resposta passa pelo servidor, que guarda a chave do WAHA.
+    whatsapp: {
+      async list(status = 'open') {
+        if (!store) return [];
+        const { data, error } = await sb.from('whatsapp_conversations').select('id,chat_id,customer_phone,customer_name,status,unread_count,last_message_at,last_message_preview,last_direction')
+          .eq('store_id', store.id).eq('status', status === 'archived' ? 'archived' : 'open').order('last_message_at', { ascending: false }).limit(200);
+        if (error) throw error; return data || [];
+      },
+      async messages(conversationId) {
+        const { data, error } = await sb.from('whatsapp_messages').select('id,direction,kind,body,status,occurred_at')
+          .eq('conversation_id', conversationId).order('occurred_at', { ascending: false }).limit(300);
+        if (error) throw error; return (data || []).reverse();
+      },
+      async update(conversationId, patch) {
+        const allowed = Object.fromEntries(Object.entries(patch || {}).filter(([k]) => ['status', 'unread_count', 'customer_name'].includes(k)));
+        const { error } = await sb.from('whatsapp_conversations').update(allowed).eq('id', conversationId).eq('store_id', store.id);
+        if (error) throw error;
+      },
+      async reply(conversationId, text) {
+        const token = await window.OpenPDVAuth.token();
+        const response = await fetch('/api/waha/reply', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ conversationId, text }) });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Não foi possível enviar');
+        return result;
+      },
+      subscribe(onChange) {
+        if (!store) return () => {};
+        const channel = sb.channel('pdv-whatsapp-' + store.id + '-' + Date.now())
+          .on('postgres_changes', { event: '*', schema: 'openpdv', table: 'whatsapp_conversations', filter: 'store_id=eq.' + store.id }, () => onChange())
+          .subscribe();
+        return () => { sb.removeChannel(channel); };
+      },
     },
   };
 

@@ -9,6 +9,6 @@
     "dev": "node serve.mjs 5173",
     "build": "node --env-file-if-exists=.env publish/build.mjs",
     "start": "node --env-file-if-exists=.env publish/build.mjs && node --env-file-if-exists=.env prod-server.mjs",
-    "test": "node tests/cloud-map.test.mjs && node tests/asaas-api.test.cjs && node tests/food99-api.test.cjs && node tests/ifood-api.test.cjs && node --test tests/print-layout.test.cjs"
+    "test": "node tests/cloud-map.test.mjs && node tests/asaas-api.test.cjs && node tests/food99-api.test.cjs && node tests/ifood-api.test.cjs && node tests/waha-inbox.test.cjs && node --test tests/print-layout.test.cjs"
   }
 }

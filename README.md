@@ -94,6 +94,7 @@ O cliente pede pelo celular, sem baixar nada, num link só da loja (`sualoja.com
 - 🛵 **Despacho e entregadores**: cadastro da equipe (veículo, placa, diária ou turno), mapa e rotas, **rastreio por GPS**, acerto do dia e **app do entregador** (PWA, instala no celular) com rota no Maps, ligação, WhatsApp e confirmação de entrega.
 - 🖨️ **Impressão** de comandas de 42 colunas com editor de modelos e agente local ESC/POS.
 - 🏬 **Multi-loja** e **LGPD** (exportar/anonimizar cliente, retenção de dados).
+- 💬 **WhatsApp no PDV**: as conversas dos clientes chegam no sistema e o atendente responde por ali, com respostas rápidas e contador de não lidas.
 - 🔌 **Integrações opcionais**, todas desligadas por padrão e com a conta de quem instala: iFood, 99Food, WhatsApp (WAHA), Asaas (Pix/cartão), Google Maps, Meta Pixel/API de Conversões e Google Tag Manager. Quer outro banco, a API oficial do WhatsApp ou importar o catálogo do sistema atual? Veja o [guia de integrações](docs/INTEGRACOES.md).
 - 🪶 **Leve e simples de manter**: JavaScript puro, sem build e sem dependências npm no navegador.
 
@@ -274,14 +275,21 @@ Pedidos agendados no catálogo pedem um sinal online de 50%; o restante fica com
 
 ### WhatsApp (WAHA)
 
-As mensagens de andamento do pedido saem por um servidor [WAHA](https://waha.devlike.pro) seu (API HTTP para o WhatsApp, autohospedada).
+O WhatsApp da loja funciona por um servidor [WAHA](https://waha.devlike.pro) seu (API HTTP para o WhatsApp, autohospedada) e faz duas coisas:
+
+- **Conversas (menu WhatsApp):** as mensagens dos clientes chegam no PDV e o operador **responde por ali mesmo**, com respostas rápidas (saudação, status do último pedido do cliente, link do catálogo, Pix, despedida). Contador de não lidas no menu, arquivar e reabrir, e o que a loja responder pelo celular também aparece na conversa.
+- **Avisos de andamento:** mensagens automáticas por etapa do pedido (em preparo, saiu para entrega…).
+
+<img src="docs/assets/tela-whatsapp.png" alt="Conversas do WhatsApp no PDV com resposta pelo próprio sistema">
 
 1. Suba o WAHA (ex.: `docker run -d -p 3001:3000 -e WAHA_API_KEY=<chave> devlikeapro/waha`) em um endereço HTTPS ou na mesma rede privada do servidor do PDV.
-2. Preencha `WAHA_URL`, `WAHA_API_KEY` e, se quiser, `WAHA_SESSION`.
-3. No PDV, em **Integrações → WhatsApp**, clique em conectar e leia o QR Code em *WhatsApp → Aparelhos conectados*.
-4. Edite os textos das mensagens por etapa em **Integrações → Atendimento e acompanhamento**.
+2. Preencha `WAHA_URL`, `WAHA_API_KEY`, `WAHA_SESSION` (se não for `default`), `INTEGRATION_STORE_SLUG` (o endereço da loja que recebe as conversas) e `WAHA_WEBHOOK_SECRET` (uma senha longa que você inventa).
+3. Aplique a migração `supabase/migrations/20261207150000_whatsapp_caixa_de_entrada.sql` (ou rode `supabase db push`).
+4. No PDV, em **Integrações → WhatsApp**, clique em conectar e leia o QR Code em *WhatsApp → Aparelhos conectados*.
+5. No WAHA, cadastre o webhook da sessão: URL `https://SEU-SITE/api/waha/webhook`, evento **`message.any`** e, em *HMAC*, a mesma senha de `WAHA_WEBHOOK_SECRET` (SHA-512). Publicou na Vercel? Use o cabeçalho personalizado `X-Webhook-Secret` com essa senha (a Vercel não repassa o corpo original que o HMAC assina); com Docker os dois jeitos funcionam.
+6. Edite os textos das mensagens por etapa e das respostas rápidas em **Integrações → Atendimento e acompanhamento**.
 
-O navegador nunca recebe a chave do WAHA: o PDV chama `/api/waha/send`, que exige login.
+O navegador nunca recebe a chave do WAHA: o PDV responde por `/api/waha/reply` e avisa por `/api/waha/send`, que exigem login. Só conversas individuais entram (grupos, canais e status são ignorados). Áudios, fotos e arquivos aparecem como aviso na conversa; abra no celular para ver. Sem Supabase, o menu WhatsApp abre em modo local, com um botão para simular mensagens de clientes.
 
 ### Meta (Pixel e API de Conversões) e Google Tag Manager
 
@@ -307,6 +315,7 @@ O editor em **Impressões** gera os modelos por setor e pode imprimir pelo diál
 | `index.html`, `app.js`, `features.js`, `dispatch.js`, `styles.css` | PDV |
 | `cloud.js`, `cloud-map.js` | login, sincronização e mapeamento com o Supabase |
 | `catalogo.html`, `catalogo.js`, `catalogo.css` | catálogo online público |
+| `whatsapp.js` | conversas do WhatsApp com resposta pelo PDV |
 | `catalogo-demo.js`, `demo-store.js` | modo demonstração do catálogo (sem Supabase) e loja de exemplo do modo local |
 | `entregador.*` | app do entregador (PWA) |
 | `print-layout.js`, `print-agent/` | comandas e agente de impressão |

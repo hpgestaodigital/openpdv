@@ -55,7 +55,7 @@ let pdv = read('index.html');
 if (!pdv.includes('<script src="vendor/supabase.js"></script>')) throw new Error('index.html mudou: script do Supabase não encontrado');
 pdv = pdv.replace('<script src="vendor/supabase.js"></script>', CDN_TAG);
 write('pdv/index.html', pdv);
-for (const f of ['demo-store.js', 'app.js', 'dispatch.js', 'features.js', 'cloud.js', 'cloud-map.js', 'print-layout.js', 'styles.css']) write('pdv/' + f, read(f));
+for (const f of ['demo-store.js', 'app.js', 'dispatch.js', 'features.js', 'whatsapp.js', 'cloud.js', 'cloud-map.js', 'print-layout.js', 'styles.css']) write('pdv/' + f, read(f));
 write('pdv/config.js', config({ signup: allowSignup }));
 console.log('PDV:', env.SUPABASE_URL ? 'Supabase definido' : 'sem SUPABASE_URL (modo local)', '| mapa:', env.GOOGLE_MAPS_KEY ? 'chave definida' : 'sem chave', '| cadastro:', allowSignup ? 'aberto' : 'fechado');
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'pdv', 'assets'), { recursive: true });
