@@ -57,6 +57,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .banner.alert { background: var(--danger-soft); color: var(--danger); border: 1.5px solid var(--danger); }
 .banner.soft { background: var(--gold-soft); color: var(--ink); font-weight: 500; }
 .banner a { color: inherit; font-weight: 700; }
+.banner.demo-note { display: block; font-size: 14px; line-height: 1.5; }
 
 /* categorias */
 .cats { position: sticky; top: 0; z-index: 20; margin-top: 18px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
@@ -107,6 +108,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* folhas */
 .sheet-root { position: fixed; inset: 0; z-index: 60; background: rgba(26, 14, 7, .6); display: flex; align-items: flex-end; justify-content: center; }
+[hidden] { display: none !important; }   /* .field e .totals div usam display:flex e anulavam o atributo hidden */
 .sheet-root[hidden] { display: none; }
 .sheet { position: relative; width: min(var(--max), 100%); max-height: 94dvh; background: var(--bg); border-radius: 26px 26px 0 0; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); animation: up .24s cubic-bezier(.2, .8, .2, 1); }
 @keyframes up { from { transform: translateY(28px); opacity: .5; } to { transform: none; opacity: 1; } }

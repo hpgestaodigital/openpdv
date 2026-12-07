@@ -69,6 +69,22 @@ O **OpenPDV** é um sistema de ponto de venda e gestão de pedidos para **qualqu
 
 <sub>O app do entregador é um PWA: instala na tela inicial do celular, sem loja de aplicativos. Telas com dados fictícios.</sub>
 
+### 🌐 Site do cliente: o catálogo online
+
+O cliente pede pelo celular, sem baixar nada, num link só da loja (`sualoja.com.br/c/<endereço-da-loja>`). O pedido cai na hora no quadro de pedidos do PDV, com o selo **Site**, e o cliente acompanha cada etapa pelo mesmo link.
+
+<table>
+  <tr>
+    <td width="20%" align="center"><img src="docs/assets/tela-site-cardapio.png" alt="Página inicial do catálogo online" width="200"><br><sub><b>Cardápio</b>: capa e logo da loja, aberto/fechado, tempos de entrega e retirada e categorias.</sub></td>
+    <td width="20%" align="center"><img src="docs/assets/tela-site-produto.png" alt="Escolha do produto com adicionais" width="200"><br><sub><b>Produto</b>: tamanhos, complementos com mínimo e máximo, quantidade e observação.</sub></td>
+    <td width="20%" align="center"><img src="docs/assets/tela-site-sacola.png" alt="Sacola do cliente" width="200"><br><sub><b>Sacola</b>: ajusta quantidades e remove itens antes de finalizar.</sub></td>
+    <td width="20%" align="center"><img src="docs/assets/tela-site-checkout.png" alt="Finalização do pedido" width="200"><br><sub><b>Finalizar</b>: entrega ou retirada, endereço, taxa por bairro, pagamento e troco.</sub></td>
+    <td width="20%" align="center"><img src="docs/assets/tela-site-acompanhar.png" alt="Acompanhamento do pedido" width="200"><br><sub><b>Acompanhar</b>: a etapa muda sozinha conforme a loja move o card no PDV.</sub></td>
+  </tr>
+</table>
+
+<sub>Com o Supabase ligado, o cliente entra com celular e senha, pode agendar e pagar online (Pix ou cartão pelo Asaas). Sem Supabase, o catálogo abre em <b>modo demonstração</b> (veja a <a href="#1-rodar-em-1-minuto-modo-local-sem-banco">seção 1</a>).</sub>
+
 ## 🧰 Tudo o que vem na caixa
 
 - 🗂️ **Pedidos em kanban** com etapas configuráveis, alerta sonoro, tempo limite e arrastar e soltar.
@@ -153,7 +169,9 @@ cd openpdv
 npm run dev
 ```
 
-Abra http://localhost:5173. Com `url` e `key` vazios em `config.js`, o PDV abre em **modo local**: sem login, com a loja fictícia de exemplo e os dados guardados só no navegador. Serve para conhecer o sistema. O catálogo público e o app do entregador precisam do Supabase.
+Abra http://localhost:5173. Com `url` e `key` vazios em `config.js`, o PDV abre em **modo local**: sem login, com a loja fictícia de exemplo e os dados guardados só no navegador. Serve para conhecer o sistema.
+
+Para ver o **site do cliente**, abra http://localhost:5173/c/minha-loja no mesmo navegador (ou em **Catálogo online → Abrir catálogo real**, no PDV). Ele mostra os produtos cadastrados no PDV local; faça um pedido e ele aparece no quadro de pedidos na hora. Mova o card no PDV e a tela "Acompanhar meu pedido" do cliente acompanha. Nesse **modo demonstração** não há conta de cliente nem pagamento online, e tudo fica só neste navegador. Para receber pedidos de verdade (de outros aparelhos), configure o Supabase ([seção 3](#3-banco-de-dados-supabase)). O app do entregador precisa do Supabase.
 
 Testes: `npm test`.
 
@@ -289,6 +307,7 @@ O editor em **Impressões** gera os modelos por setor e pode imprimir pelo diál
 | `index.html`, `app.js`, `features.js`, `dispatch.js`, `styles.css` | PDV |
 | `cloud.js`, `cloud-map.js` | login, sincronização e mapeamento com o Supabase |
 | `catalogo.html`, `catalogo.js`, `catalogo.css` | catálogo online público |
+| `catalogo-demo.js`, `demo-store.js` | modo demonstração do catálogo (sem Supabase) e loja de exemplo do modo local |
 | `entregador.*` | app do entregador (PWA) |
 | `print-layout.js`, `print-agent/` | comandas e agente de impressão |
 | `api/`, `lib/` | funções de servidor (formato Vercel, também servidas por `prod-server.mjs`) |
