@@ -384,14 +384,36 @@
     } catch (error) { cloudGpsLoaded.delete(courierId); console.warn('Não foi possível carregar o histórico de GPS', error); }
   }
 
+  // Trajeto do entregador desenhado sobre um mapa em blocos (OpenStreetMap por padrão, sem chave).
+  // config.js → mapTiles: troque o endereço dos blocos ou deixe '' para desenhar só a linha.
+  const MAP_TILES = (window.OPENPDV_CONFIG && typeof window.OPENPDV_CONFIG.mapTiles === 'string') ? window.OPENPDV_CONFIG.mapTiles : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  const MAP_ATTRIBUTION = (window.OPENPDV_CONFIG && window.OPENPDV_CONFIG.mapAttribution) || '© OpenStreetMap';
   function routeSvg(points) {
     if (!points?.length) return '<div class="route-empty">Ative o GPS para iniciar o histórico da rota.</div>';
-    const lats = points.map((point) => point.lat); const lngs = points.map((point) => point.lng);
-    const minLat = Math.min(...lats); const maxLat = Math.max(...lats); const minLng = Math.min(...lngs); const maxLng = Math.max(...lngs);
-    const xy = (point) => ({ x: 20 + ((point.lng - minLng) / (maxLng - minLng || 1)) * 360, y: 180 - ((point.lat - minLat) / (maxLat - minLat || 1)) * 160 });
-    const path = points.map((point, index) => `${index ? 'L' : 'M'} ${xy(point).x.toFixed(1)} ${xy(point).y.toFixed(1)}`).join(' ');
-    const last = xy(points[points.length - 1]);
-    return `<svg class="route-map" viewBox="0 0 400 200" role="img" aria-label="Trajeto com ${points.length} atualizações"><path d="${path}"/><circle cx="${last.x}" cy="${last.y}" r="7"/><text x="12" y="18">trajeto local · ${points.length} ponto(s)</text></svg>`;
+    const W = 800, H = 400, PAD = 60;
+    const merc = (point, z) => { const size = 256 * 2 ** z; const s = Math.sin((point.lat * Math.PI) / 180); return { x: ((point.lng + 180) / 360) * size, y: (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * size }; };
+    let z = 17; let px = [];
+    for (; z > 3; z--) {
+      px = points.map((point) => merc(point, z));
+      const xs = px.map((p) => p.x); const ys = px.map((p) => p.y);
+      if (Math.max(...xs) - Math.min(...xs) <= W - PAD * 2 && Math.max(...ys) - Math.min(...ys) <= H - PAD * 2) break;
+    }
+    const xs = px.map((p) => p.x); const ys = px.map((p) => p.y);
+    const ox = (Math.min(...xs) + Math.max(...xs)) / 2 - W / 2; const oy = (Math.min(...ys) + Math.max(...ys)) / 2 - H / 2;
+    let tiles = '';
+    if (MAP_TILES) {
+      const max = 2 ** z;
+      for (let tx = Math.floor(ox / 256); tx <= Math.floor((ox + W) / 256); tx++) {
+        for (let ty = Math.floor(oy / 256); ty <= Math.floor((oy + H) / 256); ty++) {
+          if (ty < 0 || ty >= max) continue;
+          const url = MAP_TILES.replace('{z}', z).replace('{x}', ((tx % max) + max) % max).replace('{y}', ty);
+          tiles += `<image href="${esc(url)}" x="${(tx * 256 - ox).toFixed(1)}" y="${(ty * 256 - oy).toFixed(1)}" width="256" height="256"/>`;
+        }
+      }
+    }
+    const path = px.map((p, index) => `${index ? 'L' : 'M'} ${(p.x - ox).toFixed(1)} ${(p.y - oy).toFixed(1)}`).join(' ');
+    const first = px[0]; const last = px[px.length - 1];
+    return `<svg class="route-map${tiles ? ' with-tiles' : ''}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Trajeto com ${points.length} atualizações">${tiles}<path class="route-casing" d="${path}"/><path d="${path}"/><circle class="route-start" cx="${(first.x - ox).toFixed(1)}" cy="${(first.y - oy).toFixed(1)}" r="7"/><circle cx="${(last.x - ox).toFixed(1)}" cy="${(last.y - oy).toFixed(1)}" r="10"/><g class="route-label"><rect x="12" y="12" width="196" height="28" rx="6"/><text x="24" y="31">Trajeto · ${points.length} ponto(s)</text></g>${tiles ? `<g class="route-attr"><rect x="${W - 132}" y="${H - 24}" width="132" height="24"/><text x="${W - 8}" y="${H - 8}" text-anchor="end">${esc(MAP_ATTRIBUTION)}</text></g>` : ''}</svg>`;
   }
 
   function renderEntregador(app) {

@@ -57,7 +57,7 @@ O **OpenPDV** é um sistema de ponto de venda e gestão de pedidos para **qualqu
   <tr>
     <td width="25%" align="center"><img src="docs/assets/tela-entregador-login.png" alt="Login do app do entregador" width="240"><br><sub><b>Login pelo celular</b>, com a senha criada pela loja.</sub></td>
     <td width="25%" align="center"><img src="docs/assets/tela-entregador-entregas.png" alt="Entregas no app do entregador" width="240"><br><sub><b>Minhas entregas</b>: rota no Maps, ligar, WhatsApp, valor a cobrar e "marcar como entregue".</sub></td>
-    <td width="50%"><img src="docs/assets/tela-entregador-gps.png" alt="Acompanhamento do trajeto do entregador"><br><sub><b>Rastreio por GPS</b>: com a localização ligada, a posição é enviada a cada minuto e a loja acompanha o trajeto.</sub></td>
+    <td width="50%"><img src="docs/assets/tela-entregador-gps.png" alt="Acompanhamento do trajeto do entregador"><br><sub><b>Rastreio por GPS</b>: com a localização ligada, a posição é enviada a cada minuto e a loja acompanha o trajeto no mapa (OpenStreetMap, sem chave).</sub></td>
   </tr>
   <tr>
     <td colspan="3"><img src="docs/assets/tela-entregadores-cadastro.png" alt="Cadastro e equipe de entregadores"><br><sub><b>Cadastro da equipe</b>: veículo, placa, diária ou turno, entregador padrão, último GPS (abre no mapa) e criação do acesso ao app.</sub></td>
@@ -167,6 +167,7 @@ Tudo o que identifica a loja fica em **[`config.js`](config.js)**:
 | `store.*` | endereço, bairro, cidade, CNPJ e telefone de exemplo, frete padrão de bairro novo e diária padrão do entregador (centavos) |
 | `url`, `key` | conexão com o Supabase (seção 3) |
 | `mapCity`, `storeAddress`, `googleMapsKey` | mapa do despacho |
+| `mapTiles`, `mapAttribution` | mapa do trajeto do entregador (padrão: OpenStreetMap, sem chave; `''` desliga). Para muitas lojas, use um provedor de mapas próprio: a política do OpenStreetMap não permite uso pesado dos servidores dele |
 | `publicMenuUrl`, `defaultMenuSlug` | endereço público do catálogo |
 | `authEmailDomain` | domínio dos e-mails técnicos de clientes e entregadores |
 | `seedUrl` | catálogo importado ao cadastrar a loja (padrão: [`seed/demo-catalog.json`](seed/demo-catalog.json), fictício) |

@@ -32,6 +32,8 @@ window.OPENPDV_CONFIG = {
 
   googleMapsKey: '',                     // opcional: Maps JavaScript API + Geocoding API, restrita ao seu domínio
   mapCity: 'Cidade Exemplo, UF',         // cidade usada para localizar os endereços no mapa
+  mapTiles: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', // mapa do trajeto do entregador; '' = só a linha. Muitas lojas? use um provedor próprio
+  mapAttribution: '© OpenStreetMap',     // crédito exigido pelo provedor do mapa
   storeAddress: '',                      // endereço da loja (ponto de partida das rotas)
   allowSignup: true,                     // false = esconde "Criar conta" (feche também o cadastro no Supabase)
   publicMenuUrl: '',                    // endereço público do catálogo, ex.: 'https://pedidos.sualoja.com.br' (vazio = este mesmo site)

@@ -365,7 +365,15 @@ body.incoming-ringing .incoming-phone { animation: phone-ring .55s ease-in-out i
 .route-map { width: 100%; min-height: 220px; border-radius: var(--radius); background: radial-gradient(circle at 20% 30%, var(--surface-2), var(--surface-sunk)); }
 .route-map path { fill: none; stroke: var(--primary-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .route-map circle { fill: var(--success); stroke: var(--surface); stroke-width: 3; }
-.route-map text { fill: var(--muted); font: 12px var(--font-sans); }
+.route-map text { fill: var(--muted); font: 14px var(--font-sans); }
+.route-map.with-tiles { background: #E5E3DF; aspect-ratio: 2 / 1; height: auto; }
+.route-map .route-casing { stroke: #FFFFFF; stroke-width: 9; opacity: .9; }
+.route-map.with-tiles path:not(.route-casing) { stroke: var(--primary, #0F766E); stroke-width: 5; }
+.route-map .route-start { fill: var(--surface, #fff); stroke: var(--primary-ink); stroke-width: 4; }
+.route-map .route-label rect { fill: rgba(255,255,255,.92); stroke: rgba(15,23,42,.12); }
+.route-map .route-label text { fill: #0F172A; font-weight: 600; }
+.route-map .route-attr rect { fill: rgba(255,255,255,.8); }
+.route-map .route-attr text { fill: #334155; font-size: 11px; }
 .route-empty { min-height: 220px; display: grid; place-items: center; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--muted); }
 .routing-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-3); }
 .routing-head p { margin: 2px 0 0; }
