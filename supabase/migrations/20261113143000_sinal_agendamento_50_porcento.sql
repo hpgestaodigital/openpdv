@@ -1,4 +1,4 @@
--- Pedidos agendados do cardápio exigem sinal online de 50%. O primeiro
+-- Pedidos agendados do catálogo exigem sinal online de 50%. O primeiro
 -- pagamento representa somente o sinal; o restante continua como saldo do
 -- pedido e uma observação operacional é impressa junto com a comanda.
 
@@ -105,7 +105,7 @@ language sql stable security definer set search_path = '' as $$
     limit 1
   ) pay on true
   where o.id = p_order
-    and o.external_source = 'cardapio_digital'
+    and o.external_source = 'catalogo_online'
     and o.app_data->>'payment_token' = p_token
 $$;
 
@@ -115,7 +115,7 @@ begin
   if p_payment !~ '^pay_[A-Za-z0-9_]{6,60}$' or p_method not in ('pix','credit') then return false; end if;
   if not exists(
     select 1 from openpdv.orders o
-    where o.id = p_order and o.external_source = 'cardapio_digital' and o.app_data->>'payment_token' = p_token
+    where o.id = p_order and o.external_source = 'catalogo_online' and o.app_data->>'payment_token' = p_token
   ) then return false; end if;
 
   update openpdv.payments
@@ -144,7 +144,7 @@ begin
   from openpdv.orders o
   join openpdv.payments p on p.order_id = o.id
   where o.id = p_order
-    and o.external_source = 'cardapio_digital'
+    and o.external_source = 'catalogo_online'
     and o.app_data->>'payment_token' = p_token
     and p.provider = 'asaas'
     and p.provider_payment_id = p_payment
@@ -193,7 +193,7 @@ language sql stable security definer set search_path = '' as $$
   from openpdv.orders o
   join openpdv.stores s on s.id = o.store_id
   left join openpdv.order_statuses st on st.id = o.status_id
-  where o.id = p_order and o.external_source = 'cardapio_digital'
+  where o.id = p_order and o.external_source = 'catalogo_online'
 $$;
 
 revoke all on function openpdv.place_public_order_v2(text,jsonb), openpdv.public_payment_context(uuid,text), openpdv.public_attach_asaas_payment(uuid,text,text,text), openpdv.public_confirm_asaas_payment(uuid,text,text) from public, anon, authenticated;

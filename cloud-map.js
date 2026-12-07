@@ -4,7 +4,7 @@
  *   toRows(core, storeId, ids)    -> { store, tables }   estado desejado no banco
  *   fromRows(remote, ids)         -> core                dados no formato do app
  *   pushDiff(client, ...)         -> envia só o que mudou (upsert) e apaga o que sumiu
- *   seedToCore(seed)              -> core inicial a partir de seed/demo-menu.json
+ *   seedToCore(seed)              -> core inicial a partir de seed/demo-catalog.json
  *
  * Regras: valores em centavos (inteiros); ids locais (1, 2, 3…) viram uuid via IdMap; linhas-filhas usam
  * ids determinísticos (pai + posição); tudo que não tem coluna própria vai em app_data (nada se perde).
@@ -350,10 +350,10 @@
   }
   const shadowFrom = (desired) => ({ tables: indexRows(desired.tables), store: JSON.stringify(desired.store) });
 
-  // ---------- cardápio de exemplo (seed) -> core ----------
+  // ---------- catálogo de exemplo (seed) -> core ----------
   const DEFAULT_STATUSES = [
     { id: 1, name: 'Agendamento', order: 1, type: 'scheduled', limit_minutes: 30, sound: false },
-    { id: 2, name: 'Cozinha', order: 2, type: 'production', limit_minutes: 30, sound: true },
+    { id: 2, name: 'Em preparo', order: 2, type: 'production', limit_minutes: 30, sound: true },
     { id: 3, name: 'Aguardando entrega', order: 3, type: 'waiting', limit_minutes: 15, sound: true },
     { id: 4, name: 'Saiu para entrega', order: 4, type: 'indelivery', limit_minutes: 40, sound: true },
     { id: 5, name: 'Entregue', order: 5, type: 'done', limit_minutes: 0, sound: false },

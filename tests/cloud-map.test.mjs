@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 const M = require('../cloud-map.js');
 const here = path.dirname(fileURLToPath(import.meta.url));
 const STORE = '11111111-1111-4111-8111-111111111111';
-const seed = JSON.parse(fs.readFileSync(path.join(here, '../seed/demo-menu.json'), 'utf8'));
+const seed = JSON.parse(fs.readFileSync(path.join(here, '../seed/demo-catalog.json'), 'utf8'));
 
 let pass = 0, fail = 0;
 const ok = (cond, msg, extra) => { if (cond) { pass++; console.log('  ok  ', msg); } else { fail++; console.log('  FALHOU', msg, extra ?? ''); } };
@@ -39,15 +39,15 @@ const TABLES = M.TABLE_ORDER;
 
 async function sync(db, core, ids, shadow) { const d = M.toRows(core, STORE, ids); const r = await M.pushDiff(db, STORE, d, shadow); return { shadow: r.shadow, stats: r.stats, desired: d }; }
 
-console.log('1) Cardápio de exemplo: carga inicial e ida e volta');
+console.log('1) Catálogo de exemplo: carga inicial e ida e volta');
 const core1 = M.seedToCore(seed);
 const idsA = M.makeIds(); const dbx = new FakeDb();
 let s1 = await sync(dbx, core1, idsA, null);
-ok(core1.items.length === 13 && core1.choices.length === 5 && core1.districts.length === 6, `seed gera 13 produtos, 5 grupos, 6 bairros (${core1.items.length}/${core1.choices.length}/${core1.districts.length})`);
-ok(dbx.t.products.size === 13 && dbx.t.option_items.size === 19 && dbx.t.product_variations.size === core1.items.reduce((a, i) => a + i.variations.length, 0), 'linhas no banco: produtos, opções e variações');
+ok(core1.items.length === 11 && core1.choices.length === 4 && core1.districts.length === 6, `seed gera 11 produtos, 4 grupos, 6 bairros (${core1.items.length}/${core1.choices.length}/${core1.districts.length})`);
+ok(dbx.t.products.size === 11 && dbx.t.option_items.size === 12 && dbx.t.product_variations.size === core1.items.reduce((a, i) => a + i.variations.length, 0), 'linhas no banco: produtos, opções e variações');
 ok(dbx.t.product_option_groups.size === core1.items.reduce((a, i) => a + i.choice_ids.length, 0), 'ligações produto↔complemento gravadas');
 const idsB = M.makeIds(); const back1 = M.fromRows(dbx.remote(), idsB);
-ok(canon(back1) === canon(core1), 'cardápio carregado do banco é idêntico ao original', canon(back1).length + ' vs ' + canon(core1).length);
+ok(canon(back1) === canon(core1), 'catálogo carregado do banco é idêntico ao original', canon(back1).length + ' vs ' + canon(core1).length);
 if (canon(back1) !== canon(core1)) { for (const k of Object.keys(core1)) if (canon(back1[k]) !== canon(core1[k])) console.log('     difere em:', k, canon(back1[k]).slice(0, 220), '|', canon(core1[k]).slice(0, 220)); }
 
 console.log('2) Sem mudança, nada é enviado');
@@ -56,13 +56,13 @@ ok(again.stats.upserts === 0 && again.stats.deletes === 0, 'segunda sincronizaç
 
 console.log('3) Cliente, caixa e pedido completo');
 const core2 = JSON.parse(JSON.stringify(back1));
-core2.customers.push({ id: 1, name: 'Fulano de Teste', phones: ['11900000000', '11900000001'], address: 'Rua Exemplo', number: '10', complement: 'ap 2', district_id: 2, cpf: '', notes: 'sem cebola', credit_limit: 10000, balance: 0 });
+core2.customers.push({ id: 1, name: 'Fulano de Teste', phones: ['11900000000', '11900000001'], address: 'Rua Exemplo', number: '10', complement: 'ap 2', district_id: 2, cpf: '', notes: 'cliente frequente', credit_limit: 10000, balance: 0 });
 core2.couriers.push({ id: 1, name: 'Motoboy 1', phone: '11900000002', enabled: true, vehicle: 'Moto', plate: 'ABC1D23', is_default: true });
 core2.cashiers.push({ id: 1, opened_at: '2026-11-09T12:00:00.000Z', closed_at: null, opening_amount: 10000, moves: [{ kind: 'sangria', amount: 2000, note: 'banco', at: '2026-11-09T13:00:00.000Z' }] });
-const prod = core2.items.find((i) => i.name.startsWith('Hambúrguer clássico'));
+const prod = core2.items.find((i) => i.name.startsWith('Produto exemplo 1'));
 const pix = core2.paymentTypes.findIndex((p) => p.name === 'Pix') + 1;
 const sale = { id: 1, number: 1, business_day: '2026-11-09', created_at: '2026-11-09T14:00:00.000Z', channel: 'delivery', customer_id: 1, address: 'Rua Exemplo, 10, ap 2', district_id: 2, delivery_fee: 800,
-  items: [{ item_id: prod.id, name: prod.name, variation: 'Único', unit_price: 2290, quantity: 2, options: [{ group: 'Sabores', name: 'Bacon', price: 0 }, { group: 'Molho', name: 'Barbecue', price: 200 }], notes: 'bem crocante' }],
+  items: [{ item_id: prod.id, name: prod.name, variation: 'Único', unit_price: 2290, quantity: 2, options: [{ group: 'Escolha uma opção', name: 'Opção A', price: 0 }, { group: 'Adicionais', name: 'Adicional 1', price: 200 }], notes: 'embalar separado' }],
   discount: 100, increase: 0, payments: [{ payment_type_id: pix, amount: 5380 }], notes: 'portão azul', scheduled_for: null,
   totals: { items: 4980, fee: 800, total: 5680, paid: 5380, change: 0, remaining: 300 }, status_id: 2, status_entered_at: '2026-11-09T14:00:00.000Z',
   history: [{ status_id: 2, at: '2026-11-09T14:00:00.000Z' }], canceled: false, cashier_id: 1, courier_id: 1, courier_value: 400, cancel_reason: undefined, customer_label: 'Fulano' };
@@ -81,7 +81,7 @@ if (canon(back2) !== canon(core2)) { for (const k of Object.keys(core2)) if (can
 console.log('4) Edição e exclusão enviam só a diferença');
 const core3 = JSON.parse(JSON.stringify(back2));
 core3.sales[0].status_id = 3; core3.sales[0].status_entered_at = '2026-11-09T14:20:00.000Z'; core3.sales[0].history.push({ status_id: 3, at: '2026-11-09T14:20:00.000Z' }); core3.sales[0].history[0].duration_seconds = 1200;
-core3.items.find((i) => i.name.startsWith('Refrigerante')).enabled = false;
+core3.items.find((i) => i.name.startsWith('Produto exemplo 2')).enabled = false;
 core3.customers[0].phones = ['11900000001'];
 let sh = M.shadowFrom(M.toRows(back2, STORE, idsD)); dbx.log.length = 0;
 const s4 = await sync(dbx, core3, idsD, sh);
@@ -106,24 +106,24 @@ cols.stores = ['name', 'delivery_minutes', 'pickup_minutes', 'theme', 'settings'
 fs.writeFileSync(path.join(here, 'columns-used.json'), JSON.stringify(cols, null, 1));
 ok(Object.keys(cols).length === M.TABLE_ORDER.length + 1, 'lista de colunas gerada em tests/columns-used.json');
 
-console.log('7) Pedido do cardápio digital chega ao PDV (criado pelo servidor, com ids próprios)');
+console.log('7) Pedido do catálogo online chega ao PDV (criado pelo servidor, com ids próprios)');
 {
   const db7 = new FakeDb(); const base7 = M.seedToCore(seed); const ids7 = M.makeIds(); const r7 = await sync(db7, base7, ids7, null);
   let core7 = M.fromRows(db7.remote(), ids7); let sh7 = M.shadowFrom(M.toRows(core7, STORE, ids7));
-  const prod = core7.items.find((i) => i.name.startsWith('Hambúrguer clássico')); const prodU = ids7.get('items', prod.id);
+  const prod = core7.items.find((i) => i.name.startsWith('Produto exemplo 1')); const prodU = ids7.get('items', prod.id);
   const dist = core7.districts[1]; const distU = ids7.get('districts', dist.id); const pix = core7.paymentTypes.find((p) => p.name === 'Pix'); const pixU = ids7.get('paymentTypes', pix.id);
-  const cozinha = core7.statuses.find((s) => s.type === 'production'); const cozU = ids7.get('statuses', cozinha.id);
+  const preparo = core7.statuses.find((s) => s.type === 'production'); const cozU = ids7.get('statuses', preparo.id);
   // o que a função place_public_order grava (ids aleatórios, sem app_data._i, sem local_id)
   const R = { customers: [{ id: M.uuid4(), store_id: STORE, name: 'Maria do Site', email: null, cpf: null, notes: '', credit_limit: 0, balance: 0, app_data: {}, created_at: '2026-11-09T19:30:00+00:00' }],
     customer_phones: [], customer_addresses: [], orders: [], order_items: [], payments: [], order_status_history: [] };
   const cu = R.customers[0].id; const ou = M.uuid4();
   R.customer_phones.push({ id: M.uuid4(), store_id: STORE, customer_id: cu, phone: '11900000003', sort_order: 0 });
   R.customer_addresses.push({ id: M.uuid4(), store_id: STORE, customer_id: cu, street: 'Rua do Site', number: '55', complement: '', district_id: distU, is_default: true });
-  R.orders.push({ id: ou, store_id: STORE, local_id: null, number: 7, business_day: core7.counters.day, channel: 'delivery', external_source: 'cardapio_digital', external_order_id: ou, status: 'production', customer: {},
+  R.orders.push({ id: ou, store_id: STORE, local_id: null, number: 7, business_day: core7.counters.day, channel: 'delivery', external_source: 'catalogo_online', external_order_id: ou, status: 'production', customer: {},
     delivery: { address: 'Rua do Site, 55 - ' + dist.name, district_id: distU, courier_value: dist.courier_value }, items_total: 4580, delivery_fee: dist.fee, service_fee: 0, discount: 0, increase: 0, total: 4580 + dist.fee, paid: 4580 + dist.fee,
     payment_status: 'pending', notes: 'portão azul', scheduled_for: '2026-11-10T22:00:00+00:00', created_at: '2026-11-09T19:31:00+00:00', status_id: cozU, status_entered_at: '2026-11-09T19:31:00+00:00', canceled: false, customer_id: cu, cashier_id: null, courier_id: null, cancel_reason: null,
     app_data: { origin: 'site', pickup: false, totals: { items: 4580, fee: dist.fee, total: 4580 + dist.fee, paid: 4580 + dist.fee, change: 0, remaining: 0 } } });
-  R.order_items.push({ id: M.uuid4(), order_id: ou, product_id: prodU, name: prod.name, variation: 'Único', quantity: 2, unit_price: 2290, options: [{ group: 'Sabores', name: 'Bacon', price: 0 }], notes: 'sem pimenta', sort_order: 0 });
+  R.order_items.push({ id: M.uuid4(), order_id: ou, product_id: prodU, name: prod.name, variation: 'Único', quantity: 2, unit_price: 2290, options: [{ group: 'Escolha uma opção', name: 'Opção A', price: 0 }], notes: 'embalar para presente', sort_order: 0 });
   R.payments.push({ id: M.uuid4(), order_id: ou, method: 'Pix', provider: null, amount: 4580 + dist.fee, status: 'pending', metadata: { payment_type_id: pixU, extra: {} }, created_at: '2026-11-09T19:31:00+00:00' });
   R.order_status_history.push({ id: M.uuid4(), order_id: ou, status: cozU, entered_at: '2026-11-09T19:31:00+00:00', duration_seconds: null });
   for (const t of ['customers', 'customer_phones', 'customer_addresses', 'orders', 'order_items', 'payments', 'order_status_history']) for (const row of R[t]) db7.t[t].set(M.keyOf(t, row), row);
@@ -134,8 +134,8 @@ console.log('7) Pedido do cardápio digital chega ao PDV (criado pelo servidor, 
   const sale = core7.sales[0], cust = core7.customers[0];
   ok(sale.channel === 'delivery' && sale.origin === 'site' && sale.number === 7 && sale.address.includes('Rua do Site') && sale.notes === 'portão azul', 'dados do pedido (canal, origem, número, endereço, observação)');
   ok(sale.scheduled_for === '2026-11-10T22:00:00+00:00', 'agendamento chega ao PDV e não fica escondido no app_data');
-  ok(sale.items.length === 1 && sale.items[0].quantity === 2 && sale.items[0].item_id === prod.id && sale.items[0].options[0].name === 'Bacon' && sale.items[0].notes === 'sem pimenta', 'item aponta para o produto certo, com complemento e observação');
-  ok(sale.payments[0].payment_type_id === pix.id && sale.totals.total === 4580 + dist.fee && sale.status_id === cozinha.id && sale.history.length === 1, 'pagamento, total e status (Cozinha)');
+  ok(sale.items.length === 1 && sale.items[0].quantity === 2 && sale.items[0].item_id === prod.id && sale.items[0].options[0].name === 'Opção A' && sale.items[0].notes === 'embalar para presente', 'item aponta para o produto certo, com complemento e observação');
+  ok(sale.payments[0].payment_type_id === pix.id && sale.totals.total === 4580 + dist.fee && sale.status_id === preparo.id && sale.history.length === 1, 'pagamento, total e status (Em preparo)');
   ok(cust.name === 'Maria do Site' && cust.phones[0] === '11900000003' && cust.address === 'Rua do Site' && cust.district_id === dist.id && sale.customer_id === cust.id, 'cliente criado pelo site com telefone e endereço');
   ok(core7.items.map((i) => i.id).join() === idsBefore, 'nada do que já existia foi renumerado');
   ok(core7.counters.delivery_number === 7, 'contador de pedidos do dia avança para 7');
@@ -144,21 +144,21 @@ console.log('7) Pedido do cardápio digital chega ao PDV (criado pelo servidor, 
   // o PDV altera o pedido (muda status e edita o item): não pode criar linhas duplicadas no banco
   sh7 = M.shadowFrom(M.toRows(core7, STORE, ids7));
   core7.sales[0].status_id = core7.statuses.find((s) => s.type === 'waiting').id; core7.sales[0].history.push({ status_id: core7.sales[0].status_id, at: '2026-11-09T19:40:00.000Z' });
-  core7.sales[0].items[0].quantity = 3; core7.sales[0].items[0].options.push({ group: 'Molho', name: 'Ketchup', price: 0 });
+  core7.sales[0].items[0].quantity = 3; core7.sales[0].items[0].options.push({ group: 'Adicionais', name: 'Adicional 2', price: 0 });
   await sync(db7, core7, ids7, sh7);
   ok(db7.t.order_items.size === 1 && db7.t.payments.size === 1 && db7.t.order_status_history.size === 2, `editar o pedido não duplica filhas (itens=${db7.t.order_items.size}, pagamentos=${db7.t.payments.size}, histórico=${db7.t.order_status_history.size})`);
   ok(db7.t.customer_phones.size === 1 && db7.t.customer_addresses.size === 1, 'telefone e endereço do cliente do site não duplicam');
   ok([...db7.t.order_items.values()][0].quantity === 3 && [...db7.t.orders.values()][0].status_id !== cozU, 'a edição chegou ao banco (quantidade e status)');
   const remoteEdit = db7.remote();
-  core7.sales[0].status_id = cozinha.id;
-  ok(M.mergeOrders(core7, ids7, remoteEdit).length === 0 && core7.sales[0].id === sale.id && core7.sales[0].status_id !== cozinha.id && core7.sales[0].history.length === 2, 'uma alteração remota atualiza o status e o histórico sem duplicar o pedido');
+  core7.sales[0].status_id = preparo.id;
+  ok(M.mergeOrders(core7, ids7, remoteEdit).length === 0 && core7.sales[0].id === sale.id && core7.sales[0].status_id !== preparo.id && core7.sales[0].history.length === 2, 'uma alteração remota atualiza o status e o histórico sem duplicar o pedido');
   const again7 = M.fromRows(remoteEdit, M.makeIds());
   ok(again7.sales.length === 1 && again7.sales[0].items[0].quantity === 3 && again7.sales[0].origin === 'site' && again7.sales[0].scheduled_for === '2026-11-10T22:00:00+00:00', 'recarregar do banco traz o pedido editado e o agendamento');
 
   const broken = db7.remote();
   broken.orders[0].status_id = null; broken.orders[0].status_entered_at = null; broken.orders[0].app_data = { origin: 'site' }; broken.order_status_history = [];
   const recovered = M.fromRows(broken, M.makeIds()).sales[0];
-  ok(recovered.status_id === cozinha.id && recovered.status_entered_at === broken.orders[0].created_at, 'pedido sem status recebe Cozinha e horário de entrada sem derrubar o quadro');
+  ok(recovered.status_id === preparo.id && recovered.status_entered_at === broken.orders[0].created_at, 'pedido sem status recebe Em preparo e horário de entrada sem derrubar o quadro');
   ok(recovered.totals.total === broken.orders[0].total && recovered.history.length === 1, 'pedido incompleto recompõe totais e histórico para continuar visível');
 }
 

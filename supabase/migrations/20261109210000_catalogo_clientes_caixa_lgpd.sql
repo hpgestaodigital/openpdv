@@ -1,4 +1,4 @@
--- OpenPDV, parte 2: configuração, cardápio, clientes, caixa e LGPD.
+-- OpenPDV, parte 2: configuração, catálogo, clientes, caixa e LGPD.
 -- Só mexe no schema openpdv. Não toca em nenhum outro schema.
 
 alter table openpdv.stores
@@ -32,7 +32,7 @@ create table if not exists openpdv.delivery_districts (
   enabled boolean not null default true, created_at timestamptz not null default now()
 );
 
--- ===== Cardápio (valores em centavos) =====
+-- ===== Catálogo (valores em centavos) =====
 create table if not exists openpdv.menu_categories (
   id uuid primary key default gen_random_uuid(),
   store_id uuid not null references openpdv.stores(id) on delete cascade,

@@ -4,13 +4,13 @@
  * Os dados de exemplo são fictícios. */
 window.OPENPDV_CONFIG = {
   brand: {
-    name: 'Lanchonete Exemplo',          // nome mostrado no PDV, no cardápio, na comanda e no app do entregador
+    name: 'Loja Exemplo',          // nome mostrado no PDV, no catálogo, na comanda e no app do entregador
     appName: 'OpenPDV',                  // nome do sistema (tela de login do PDV)
     description: 'Peça online para entrega ou retirada.',
     logo: 'assets/brand/logo.svg',       // troque por um arquivo seu em assets/brand/
-    cover: 'assets/brand/cover.svg',     // imagem de capa do cardápio digital
+    cover: 'assets/brand/cover.svg',     // imagem de capa do catálogo online
     website: '',                         // ex.: 'www.sualoja.com.br' (rodapé da comanda; vazio = não imprime)
-    // Cores opcionais. Vazio = usa a paleta padrão de styles.css/cardapio.css.
+    // Cores opcionais. Vazio = usa a paleta padrão de styles.css/catalogo.css.
     colors: { primary: '', primaryHover: '', onPrimary: '' },
   },
   store: {                               // dados de exemplo usados na comanda e no mapa até a loja preencher os seus
@@ -34,10 +34,10 @@ window.OPENPDV_CONFIG = {
   mapCity: 'Cidade Exemplo, UF',         // cidade usada para localizar os endereços no mapa
   storeAddress: '',                      // endereço da loja (ponto de partida das rotas)
   allowSignup: true,                     // false = esconde "Criar conta" (feche também o cadastro no Supabase)
-  publicMenuUrl: '',
-  defaultMenuSlug: 'minha-loja',         // loja aberta em / do cardápio público (o slug cadastrado no PDV)                     // endereço público do cardápio, ex.: 'https://cardapio.sualoja.com.br' (vazio = este mesmo site)
+  publicMenuUrl: '',                    // endereço público do catálogo, ex.: 'https://pedidos.sualoja.com.br' (vazio = este mesmo site)
+  defaultMenuSlug: 'minha-loja',         // loja aberta em / do catálogo público (o slug cadastrado no PDV)
   authEmailDomain: 'example.com',        // domínio dos e-mails técnicos de clientes/entregadores (precisa ser igual a AUTH_EMAIL_DOMAIN no .env)
-  seedUrl: 'seed/demo-menu.json',        // cardápio de exemplo importado ao cadastrar a loja
+  seedUrl: 'seed/demo-catalog.json',     // catálogo de exemplo importado ao cadastrar a loja
 };
 
 /* Aplica a marca: cores opcionais, título da página ({marca}), textos [data-brand] e imagens [data-brand-src]. */

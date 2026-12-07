@@ -1,4 +1,4 @@
-/* Cardápio digital público (cliente final). Fonte Poppins, cor primária com texto escuro.
+/* Catálogo online público (cliente final). Fonte Poppins, cor primária com texto escuro.
    Mobile primeiro, claro e escuro, sem rastreadores. Texto mínimo 13px, alvos de toque 44px. */
 :root {
   --body: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

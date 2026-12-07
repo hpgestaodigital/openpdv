@@ -1,4 +1,4 @@
--- Regras de agendamento do cardápio digital. A configuração fica em
+-- Regras de agendamento do catálogo online. A configuração fica em
 -- stores.settings.store.scheduling para continuar sincronizada pelo PDV/multi-loja.
 
 do $$

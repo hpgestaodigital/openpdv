@@ -1,7 +1,7 @@
 {
   "name": "openpdv",
   "version": "0.1.0",
-  "description": "PDV web para restaurantes e lanchonetes: pedidos em kanban, cardápio digital, caixa, despacho e integrações opcionais.",
+  "description": "PDV web para qualquer tipo de loja com delivery: pedidos em kanban, catálogo online, caixa, despacho e integrações opcionais.",
   "license": "MIT",
   "private": true,
   "engines": { "node": ">=22.9" },

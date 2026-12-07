@@ -1,6 +1,6 @@
 /* Tela de despacho: mapa grande + painel lateral com abas "Pendentes" e "Rotas".
  * Montada por features.js em renderMotoboys(): window.OpenPDVDispatch.mount(slot, ctx).
- * Pedidos pendentes = agendamentos, entregas na cozinha ou aguardando entrega que ainda não estão em nenhuma rota.
+ * Pedidos pendentes = agendamentos, entregas em preparo ou aguardando entrega que ainda não estão em nenhuma rota.
  * Rotas ficam em platform.planned_routes: { id, created_at, courier_id, sale_ids[], status: 'planejada'|'despachada'|'cancelada' }.
  * O mapa (Google) é criado UMA vez e reaproveitado entre redesenhos: cada carregamento novo de mapa é cobrado pelo Google. */
 (function () {
@@ -31,7 +31,7 @@
     if (pruned) c.savePlatform(platform);
     const routes = platform.planned_routes.filter((r) => r.status !== 'cancelada');
     const inRoute = new Set(routes.flatMap((r) => (r.sale_ids || []).map(Number)));
-    // Agendamentos precisam aparecer no mapa antes de entrarem na cozinha para que a loja
+    // Agendamentos precisam aparecer no mapa antes de entrarem em preparo para que a loja
     // consiga planejar a rota e reservar o motoboy sem adiantar o andamento do pedido.
     const pending = all.filter((s) => ['scheduled', 'production', 'waiting'].includes(type(s)) && !inRoute.has(Number(s.id)));
     const name = (s) => s.customer_label || core.customers?.find((x) => x.id === s.customer_id)?.name || 'Cliente';
@@ -197,7 +197,7 @@
   function pendTab(d) {
     const c = state.ctx; const q = ui.search.trim().replace(/^#/, '');
     const match = (s) => !q || String(s.number).includes(q) || d.name(s).toLowerCase().includes(q.toLowerCase());
-    const groups = [['scheduled', 'Agendamentos', 'purple'], ['waiting', 'Aguardando entrega', 'amber'], ['production', 'Cozinha', 'red']].map(([key, title, tone]) => {
+    const groups = [['scheduled', 'Agendamentos', 'purple'], ['waiting', 'Aguardando entrega', 'amber'], ['production', 'Em preparo', 'red']].map(([key, title, tone]) => {
       const list = d.pending.filter((s) => d.type(s) === key && match(s)).sort((a, b) => new Date(key === 'scheduled' ? (a.scheduled_for || a.created_at) : a.created_at) - new Date(key === 'scheduled' ? (b.scheduled_for || b.created_at) : b.created_at));
       const total = d.pending.filter((s) => d.type(s) === key).length; const closed = ui.closedGroups[key];
       return `<section class="dsp-group"><button type="button" class="dsp-group-head" data-group="${key}" aria-expanded="${!closed}"><span>${title}</span><span class="dsp-badge ${tone}">${total}</span></button>

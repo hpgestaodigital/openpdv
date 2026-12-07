@@ -1,4 +1,4 @@
--- Cardápio digital público. Três funções que o visitante (sem login) pode chamar.
+-- Catálogo online público. Três funções que o visitante (sem login) pode chamar.
 -- O visitante NÃO tem acesso às tabelas: tudo passa por aqui, e o servidor recalcula preço, taxa e total.
 
 -- Escolhe a forma de pagamento da loja que corresponde à escolha do cliente (dinheiro, pix, crédito, débito).
@@ -11,7 +11,7 @@ language sql stable set search_path = '' as $$
   limit 1
 $$;
 
--- Cardápio da loja pelo endereço (slug). Só devolve o que está ativo.
+-- Catálogo da loja pelo endereço (slug). Só devolve o que está ativo.
 create or replace function openpdv.public_menu(p_slug text) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 declare s record;
@@ -44,7 +44,7 @@ begin
   );
 end $$;
 
--- Recebe um pedido do cardápio digital. Valida tudo no servidor e cria o pedido para o PDV.
+-- Recebe um pedido do catálogo online. Valida tudo no servidor e cria o pedido para o PDV.
 create or replace function openpdv.place_public_order(p_slug text, p jsonb) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -70,11 +70,11 @@ begin
   v_notes := left(btrim(coalesce(p->>'notes', '')), 300);
 
   -- limites contra abuso
-  select count(*) into v_count from openpdv.orders o where o.store_id = s.id and o.external_source = 'cardapio_digital' and o.created_at > now() - interval '10 minutes';
+  select count(*) into v_count from openpdv.orders o where o.store_id = s.id and o.external_source = 'catalogo_online' and o.created_at > now() - interval '10 minutes';
   if v_count >= 40 then raise exception 'busy'; end if;
   select cp.customer_id into v_cust from openpdv.customer_phones cp where cp.store_id = s.id and cp.phone = v_phone;
   if v_cust is not null then
-    select count(*) into v_count from openpdv.orders o where o.customer_id = v_cust and o.external_source = 'cardapio_digital' and o.created_at > now() - interval '15 minutes';
+    select count(*) into v_count from openpdv.orders o where o.customer_id = v_cust and o.external_source = 'catalogo_online' and o.created_at > now() - interval '15 minutes';
     if v_count >= 5 then raise exception 'rate_limited'; end if;
   end if;
 
@@ -129,7 +129,7 @@ begin
   end if;
 
   if v_cust is null then
-    insert into openpdv.customers(store_id, name, source) values (s.id, v_name, 'cardapio_digital') returning id into v_cust;
+    insert into openpdv.customers(store_id, name, source) values (s.id, v_name, 'catalogo_online') returning id into v_cust;
     insert into openpdv.customer_phones(store_id, customer_id, phone, sort_order) values (s.id, v_cust, v_phone, 0);
     if v_delivery then
       insert into openpdv.customer_addresses(store_id, customer_id, street, number, complement, reference, district_id, is_default)
@@ -139,8 +139,8 @@ begin
   end if;
   -- consentimento: o cliente escolhe (caixas desmarcadas por padrão); guardamos a escolha, com data e origem
   insert into openpdv.customer_consents(store_id, customer_id, purpose, granted, source, evidence)
-  values (s.id, v_cust, 'whatsapp_orders', coalesce((p->>'consent_orders')::boolean, false), 'cardapio_digital', 'pedido ' || v_order),
-         (s.id, v_cust, 'whatsapp_marketing', coalesce((p->>'consent_marketing')::boolean, false), 'cardapio_digital', 'pedido ' || v_order);
+  values (s.id, v_cust, 'whatsapp_orders', coalesce((p->>'consent_orders')::boolean, false), 'catalogo_online', 'pedido ' || v_order),
+         (s.id, v_cust, 'whatsapp_marketing', coalesce((p->>'consent_marketing')::boolean, false), 'catalogo_online', 'pedido ' || v_order);
 
   v_day := (now() at time zone 'America/Sao_Paulo')::date;
   select greatest(coalesce(max(o.number), 0), case when (s.settings #>> '{counters,day}') = v_day::text then coalesce((s.settings #>> '{counters,delivery_number}')::bigint, 0) else 0 end) + 1
@@ -150,7 +150,7 @@ begin
 
   insert into openpdv.orders(id, store_id, number, business_day, channel, external_source, external_order_id, status, customer, delivery, items_total, delivery_fee, service_fee,
       discount, increase, total, paid, payment_status, notes, status_id, status_entered_at, canceled, customer_id, app_data)
-  values (v_order, s.id, v_number, v_day, case when v_delivery then 'delivery' else 'balcao' end, 'cardapio_digital', v_order::text, coalesce(v_status.kind, 'production'), '{}'::jsonb,
+  values (v_order, s.id, v_number, v_day, case when v_delivery then 'delivery' else 'balcao' end, 'catalogo_online', v_order::text, coalesce(v_status.kind, 'production'), '{}'::jsonb,
       jsonb_build_object('address', coalesce(v_addr_text, ''), 'district_id', v_district_id, 'courier_value', v_courier_value),
       v_items_total, v_fee, 0, 0, 0, v_total, v_total, 'pending', v_notes, v_status.id, now(), false, v_cust,
       jsonb_build_object('origin', 'site', 'pickup', not v_delivery, 'totals', jsonb_build_object('items', v_items_total, 'fee', v_fee, 'total', v_total, 'paid', v_total,
@@ -171,7 +171,7 @@ language sql stable security definer set search_path = '' as $$
   select jsonb_build_object('number', o.number, 'status', coalesce(st.name, 'Recebido'), 'kind', coalesce(st.kind, o.status), 'canceled', o.canceled, 'created_at', o.created_at,
     'channel', o.channel, 'total', o.total, 'store', s.name, 'eta_minutes', case when o.channel = 'delivery' then s.delivery_minutes else s.pickup_minutes end)
   from openpdv.orders o join openpdv.stores s on s.id = o.store_id left join openpdv.order_statuses st on st.id = o.status_id
-  where o.id = p_order and o.external_source = 'cardapio_digital'
+  where o.id = p_order and o.external_source = 'catalogo_online'
 $$;
 
 revoke all on function openpdv.pay_type_for(uuid, text, boolean) from public, anon, authenticated;

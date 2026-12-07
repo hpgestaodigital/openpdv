@@ -78,7 +78,7 @@
     if (/rate limit|too many/i.test(m)) return 'Muitas tentativas. Aguarde alguns minutos e tente de novo.';
     if (/tempo limite|timed out|timeout|abort/i.test(m)) return 'A conexão com a nuvem demorou demais. Tente novamente.';
     if (/failed to fetch|networkerror|network request/i.test(m)) return 'Sem conexão com o servidor. Confira a internet e tente de novo.';
-    if (/duplicate key|23505|slug/i.test(m)) return 'Esse endereço do cardápio já está em uso. Escolha outro.';
+    if (/duplicate key|23505|slug/i.test(m)) return 'Esse endereço do catálogo já está em uso. Escolha outro.';
     return m || 'Algo deu errado. Tente de novo.';
   }
   const slugify = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
@@ -161,9 +161,9 @@
     frame(`<h1>Cadastre sua loja</h1><p class="auth-sub">Logado como ${esc(user.email)}</p>
       <form id="storeForm" novalidate>
         <label class="field">Nome da loja<input id="stName" value="${esc(BRAND.name || '')}" required maxlength="80"></label>
-        <label class="field">Endereço do cardápio<input id="stSlug" value="${esc(slugify(BRAND.name || 'minha-loja'))}" required maxlength="40" pattern="[a-z0-9-]+" aria-describedby="slugHelp"><span id="slugHelp" class="muted" style="font-weight:400">Só letras minúsculas, números e hífen.</span></label>
+        <label class="field">Endereço do catálogo<input id="stSlug" value="${esc(slugify(BRAND.name || 'minha-loja'))}" required maxlength="40" pattern="[a-z0-9-]+" aria-describedby="slugHelp"><span id="slugHelp" class="muted" style="font-weight:400">Só letras minúsculas, números e hífen.</span></label>
         <label class="field">WhatsApp da loja (opcional)<input id="stPhone" inputmode="tel" autocomplete="tel" placeholder="${esc((CFG.store && CFG.store.phonePlaceholder) || '(11) 90000-0000')}"></label>
-        <label class="check"><input type="checkbox" id="stMenu" checked> Importar o cardápio de exemplo (produtos, complementos, bairros e formas de pagamento fictícios)</label>
+        <label class="check"><input type="checkbox" id="stMenu" checked> Importar o catálogo de exemplo (produtos, complementos, bairros e formas de pagamento fictícios)</label>
         <p class="auth-msg" id="authMsg" role="alert"></p>
         <button class="primary block" id="stGo">Cadastrar loja</button><button type="button" class="ghost block" id="out">Sair</button>
       </form>`);
@@ -174,7 +174,7 @@
       e.preventDefault(); const m = $('#authMsg'); const go = $('#stGo');
       const values = { name: name.value.trim(), slug: slugify(slug.value), phone: $('#stPhone').value.trim(), withMenu: $('#stMenu').checked };
       if (!values.name) return void (m.textContent = 'Informe o nome da loja.');
-      if (!values.slug) return void (m.textContent = 'Informe o endereço do cardápio.');
+      if (!values.slug) return void (m.textContent = 'Informe o endereço do catálogo.');
       go.disabled = true; m.textContent = ''; go.textContent = 'Cadastrando…';
       try { await createStore(values, (t) => { go.textContent = t; }); } catch (err) { m.textContent = friendly(err); go.disabled = false; go.textContent = 'Cadastrar loja'; }
     };
@@ -186,7 +186,7 @@
     const { data: row, error } = await sb.from('stores').insert({ name: values.name, slug: values.slug, delivery_minutes: 50, pickup_minutes: 20, settings: {} }).select().single();
     if (error) throw error;
     try {
-      progress(values.withMenu ? 'Importando cardápio…' : 'Preparando loja…');
+      progress(values.withMenu ? 'Importando catálogo…' : 'Preparando loja…');
       const seed = await (await fetch(CFG.seedUrl)).json();
       const core = MAP.seedToCore(seed, { storeName: values.name, withMenu: values.withMenu });
       if (values.phone) core.store.phone = values.phone;
@@ -266,7 +266,7 @@
   }
 
   async function bootStore(storeRow) {
-    showLoading('Carregando cardápio, clientes e pedidos…');
+    showLoading('Carregando catálogo, clientes e pedidos…');
     store = storeRow; ids = MAP.makeIds();
     const since = new Date(Date.now() - 5000).toISOString().replace('Z', '+00:00');   // pedidos do site criados daqui para a frente geram aviso
     const remote = await withTimeout(hydrate(storeRow), BOOT_TIMEOUT_MS, 'Carga da loja');
@@ -306,7 +306,7 @@
     window.addEventListener('online', () => { if (dirty) { clearTimeout(timer); flush(); } });
   }
 
-  // ---------- pedidos do cardápio digital: chegam pelo banco e aparecem no PDV ----------
+  // ---------- pedidos do catálogo online: chegam pelo banco e aparecem no PDV ----------
   let watermark = null, seenAtWatermark = new Set(), polling = false, pollTimer = null;
   async function pollSiteOrders() {
     if (polling || dirty || running || !store) return;

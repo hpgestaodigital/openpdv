@@ -1,4 +1,4 @@
-// Monta publish/out com o cardápio público (raiz) e o PDV (/pdv/). Uso: node publish/build.mjs
+// Monta publish/out com o catálogo público (raiz) e o PDV (/pdv/). Uso: node publish/build.mjs
 // Não inclui: testes, SQL, servidor local (serve.mjs).
 // Valores públicos de config.js podem vir de variáveis de ambiente no build (assim não ficam no Git):
 //   SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, GOOGLE_MAPS_KEY, STORE_ADDRESS, PUBLIC_MENU_URL, DEFAULT_MENU_SLUG,
@@ -37,13 +37,13 @@ function config({ signup }) {
 }
 const allowSignup = String(env.ALLOW_SIGNUP || 'false').toLowerCase() === 'true';
 
-// ---------- cardápio público (raiz) ----------
-let html = read('cardapio.html');
+// ---------- catálogo público (raiz) ----------
+let html = read('catalogo.html');
 html = html.replace('<script src="/vendor/supabase.js"></script>', CDN_TAG);
-if (html.includes('/vendor/')) throw new Error('sobrou referência local ao vendor no cardápio');
-write('cardapio.html', html);
-write('cardapio.css', read('cardapio.css'));
-write('cardapio.js', read('cardapio.js'));
+if (html.includes('/vendor/')) throw new Error('sobrou referência local ao vendor no catálogo');
+write('catalogo.html', html);
+write('catalogo.css', read('catalogo.css'));
+write('catalogo.js', read('catalogo.js'));
 write('config.js', config({}));
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
 
@@ -57,7 +57,7 @@ write('pdv/config.js', config({ signup: allowSignup }));
 console.log('PDV:', env.SUPABASE_URL ? 'Supabase definido' : 'sem SUPABASE_URL (modo local)', '| mapa:', env.GOOGLE_MAPS_KEY ? 'chave definida' : 'sem chave', '| cadastro:', allowSignup ? 'aberto' : 'fechado');
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'pdv', 'assets'), { recursive: true });
 fs.mkdirSync(path.join(out, 'pdv', 'seed'), { recursive: true });
-fs.copyFileSync(path.join(root, 'seed', 'demo-menu.json'), path.join(out, 'pdv', 'seed', 'demo-menu.json'));
+fs.copyFileSync(path.join(root, 'seed', 'demo-catalog.json'), path.join(out, 'pdv', 'seed', 'demo-catalog.json'));
 
 // ---------- app do entregador (/pdv/entregador/) ----------
 let driver = read('entregador.html');

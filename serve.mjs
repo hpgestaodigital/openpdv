@@ -99,7 +99,7 @@ http.createServer(async (req, res) => {
       return json(res, upstream.ok ? 202 : 502, { replied: upstream.ok });
     } catch (error) { return json(res, 502, { error: String(error.message || error).slice(0, 200) }); }
   }
-  const route = /^\/c\/[^/]+\/?$/.test(urlPath) ? '/cardapio.html' : urlPath;   // link público: /c/<endereço-do-cardápio>
+  const route = /^\/c\/[^/]+\/?$/.test(urlPath) ? '/catalogo.html' : urlPath;   // link público: /c/<endereço-do-catálogo>
   const file = path.normalize(path.join(root, route === '/' ? 'index.html' : route));
   if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
   fs.readFile(file, (err, data) => {

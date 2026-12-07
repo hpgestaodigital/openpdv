@@ -13,11 +13,11 @@
   "rewrites": [
     {
       "source": "/c/:slug",
-      "destination": "/cardapio.html"
+      "destination": "/catalogo.html"
     },
     {
       "source": "/",
-      "destination": "/cardapio.html"
+      "destination": "/catalogo.html"
     }
   ],
   "headers": [

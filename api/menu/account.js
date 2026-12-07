@@ -1,8 +1,8 @@
 'use strict';
-// POST /api/menu/account -> cria a conta do cliente do cardápio com celular + senha, sem SMS e sem e-mail.
+// POST /api/menu/account -> cria a conta do cliente do catálogo com celular + senha, sem SMS e sem e-mail.
 // O Supabase Auth exige um e-mail: usamos um endereço interno derivado do celular (nunca recebe mensagens)
 // e criamos o usuário já confirmado com a chave de servidor. O login depois é feito no navegador com
-// signInWithPassword usando o mesmo endereço interno (accountEmail no cardapio.js).
+// signInWithPassword usando o mesmo endereço interno (accountEmail no catalogo.js).
 const { send, sameOrigin, SUPABASE_URL, AUTH_EMAIL_DOMAIN } = require('../../lib/server.js');
 
 const DOMAIN = 'cliente.' + AUTH_EMAIL_DOMAIN;
@@ -43,7 +43,7 @@ module.exports = async (req, res) => {
     const r = await fetch(`${SUPABASE_URL}/auth/v1/admin/users`, {
       method: 'POST',
       headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: `${phone}@${DOMAIN}`, password, email_confirm: true, user_metadata: { full_name: name, phone, origem: 'cardapio' } }),
+      body: JSON.stringify({ email: `${phone}@${DOMAIN}`, password, email_confirm: true, user_metadata: { full_name: name, phone, origem: 'catalogo' } }),
     });
     if (r.ok) return send(res, 201, { ok: true });
     const data = await r.json().catch(() => ({}));

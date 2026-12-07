@@ -44,7 +44,7 @@
     if (channel === 'ticket' || sale.channel === 'ficha') return 'FICHA';
     return sale.delivery_by === 'pickup' || sale.delivery_type === 'pickup' || sale.mode === 'pickup' || sale.pickup ? 'RETIRADA' : 'ENTREGA';
   };
-  const sourceLabel = (sale) => ({ ifood: 'iFood', food99: '99 Food', pdv: 'PDV', site: 'Cardápio Digital', menu: 'Cardápio Digital', cardapio: 'Cardápio Digital' }[String(sale.origin || '').toLowerCase()] || clean(sale.origin || sale.channel || 'PDV'));
+  const sourceLabel = (sale) => ({ ifood: 'iFood', food99: '99 Food', pdv: 'PDV', site: 'Catálogo Online', menu: 'Catálogo Online', catalogo: 'Catálogo Online', catalogo_online: 'Catálogo Online' }[String(sale.origin || '').toLowerCase()] || clean(sale.origin || sale.channel || 'PDV'));
   const paymentName = (core, payment) => clean(findById(core.paymentTypes, payment.payment_type_id)?.name || payment.name || payment.method || 'Pagamento');
   const itemTotal = (line) => Number(line.total ?? (Number(line.unit_price || line.price || 0) * Number(line.quantity || 1)));
   const totals = (sale) => {
@@ -145,7 +145,7 @@
 
   function sample(core, config = {}) {
     const sampleCore = { ...core, customers: [{ id: 1, name: 'Cliente de exemplo', phones: ['(11) 90000-0000'], address: 'Rua de exemplo', number: '123', district_id: 1, order_count: 4 }], districts: [{ id: 1, name: 'Centro', city: 'Cidade Exemplo' }], paymentTypes: [{ id: 1, name: 'Pix Online' }] };
-    const sale = { id: 123456789, number: 1042, created_at: new Date().toISOString(), customer_id: 1, district_id: 1, address: 'Rua de exemplo, 123', origin: 'food99', external_order_id: '500001', items: [{ item_id: 1, quantity: 1, name: 'Combo clássico', unit_price: 97.9, variation: 'Único', options: [{ quantity: 1, name: 'Maionese da casa' }, { quantity: 1, name: 'Ketchup' }], notes: 'Sem cebola' }], delivery_fee: 8, service_fee: 2, totals: { items: 97.9, total: 107.9 }, payment_status: 'paid', payments: [{ payment_type_id: 1, amount: 107.9, status: 'paid' }], notes: 'Entregar na portaria.' };
+    const sale = { id: 123456789, number: 1042, created_at: new Date().toISOString(), customer_id: 1, district_id: 1, address: 'Rua de exemplo, 123', origin: 'food99', external_order_id: '500001', items: [{ item_id: 1, quantity: 1, name: 'Kit com 3 itens', unit_price: 97.9, variation: 'Único', options: [{ quantity: 1, name: 'Item 1' }, { quantity: 1, name: 'Item 2' }], notes: 'Embalar para presente' }], delivery_fee: 8, service_fee: 2, totals: { items: 97.9, total: 107.9 }, payment_status: 'paid', payments: [{ payment_type_id: 1, amount: 107.9, status: 'paid' }], notes: 'Entregar na portaria.' };
     return buildReceipt(sampleCore, sale, config);
   }
 

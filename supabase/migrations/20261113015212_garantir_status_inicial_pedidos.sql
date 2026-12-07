@@ -1,5 +1,5 @@
 -- Todo pedido precisa entrar em uma coluna do Kanban, inclusive quando for
--- criado por integrações ou rotinas administrativas fora do cardápio.
+-- criado por integrações ou rotinas administrativas fora do catálogo.
 create or replace function openpdv.ensure_order_initial_status()
 returns trigger
 language plpgsql

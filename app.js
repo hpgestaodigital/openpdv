@@ -53,7 +53,7 @@
   };
   const WEEK_DAYS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
   const defaultOpeningHours = () => Object.fromEntries(WEEK_DAYS.map((_, day) => [day, { enabled: true, start: '00:00', end: '23:59' }]));
-  const CHANNELS = { delivery: 'Delivery', balcao: 'Balcão', mesa: 'Mesa', ficha: 'Ficha', site: 'Cardápio digital', ifood: 'iFood', food99: '99Food' };
+  const CHANNELS = { delivery: 'Delivery', balcao: 'Balcão', mesa: 'Mesa', ficha: 'Ficha', site: 'Catálogo online', ifood: 'iFood', food99: '99Food' };
   const CHANNEL_FLAG = { delivery: 'available_delivery', balcao: 'available_counter', mesa: 'available_table', ficha: 'available_counter' };
 
   // ---------- state ----------
@@ -69,7 +69,7 @@
       },
       statuses: [
         { id: 1, name: 'Agendamento', order: 1, type: 'scheduled', limit_minutes: 30, sound: false },
-        { id: 2, name: 'Cozinha', order: 2, type: 'production', limit_minutes: 30, sound: true },
+        { id: 2, name: 'Em preparo', order: 2, type: 'production', limit_minutes: 30, sound: true },
         { id: 3, name: 'Aguardando entrega', order: 3, type: 'waiting', limit_minutes: 15, sound: true },
         { id: 4, name: 'Saiu para entrega', order: 4, type: 'indelivery', limit_minutes: 40, sound: true },
         { id: 5, name: 'Entregue', order: 5, type: 'done', limit_minutes: 0, sound: false },
@@ -77,21 +77,21 @@
       ],
       cancelReasons: ['Cliente desistiu', 'Endereço não atendido', 'Item em falta', 'Pedido duplicado'],
       categories: [
-        { id: 1, name: 'Lanches', order: 1, enabled: true },
-        { id: 2, name: 'Combos', order: 2, enabled: true },
-        { id: 3, name: 'Bebidas', order: 3, enabled: true },
+        { id: 1, name: 'Destaques', order: 1, enabled: true },
+        { id: 2, name: 'Categoria A', order: 2, enabled: true },
+        { id: 3, name: 'Kits', order: 3, enabled: true },
       ],
       choices: [
-        { id: 1, name: 'Adicionais', min: 0, max: 3, options: [{ id: 1, name: 'Bacon', price: 400 }, { id: 2, name: 'Queijo extra', price: 300 }, { id: 3, name: 'Ovo', price: 250 }] },
-        { id: 2, name: 'Molhos', min: 0, max: 2, options: [{ id: 1, name: 'Maionese da casa', price: 0 }, { id: 2, name: 'Ketchup', price: 0 }, { id: 3, name: 'Barbecue', price: 150 }] },
+        { id: 1, name: 'Adicionais', min: 0, max: 3, options: [{ id: 1, name: 'Adicional 1', price: 300 }, { id: 2, name: 'Adicional 2', price: 500 }, { id: 3, name: 'Adicional 3', price: 800 }] },
+        { id: 2, name: 'Escolha uma opção', min: 0, max: 1, options: [{ id: 1, name: 'Opção A', price: 0 }, { id: 2, name: 'Opção B', price: 0 }, { id: 3, name: 'Opção C', price: 0 }] },
       ],
       items: [
-        { id: 1, name: 'Hambúrguer clássico', category_id: 1, enabled: true, variations: [v(1, 'Único', 2490)], choice_ids: [1, 2], available_delivery: true, available_counter: true, available_table: true },
-        { id: 2, name: 'Cheeseburger duplo', category_id: 1, enabled: true, variations: [v(1, 'Único', 3190)], choice_ids: [1, 2], available_delivery: true, available_counter: true, available_table: true },
-        { id: 3, name: 'Batata frita', category_id: 1, enabled: true, variations: [v(1, 'Pequena', 1290), v(2, 'Grande', 2390)], choice_ids: [2], available_delivery: true, available_counter: true, available_table: true },
-        { id: 4, name: 'Combo clássico (lanche + batata + refri)', category_id: 2, enabled: true, variations: [v(1, 'Único', 3990)], choice_ids: [1, 2], available_delivery: true, available_counter: true, available_table: false },
-        { id: 5, name: 'Refrigerante', category_id: 3, enabled: true, variations: [v(1, 'Lata', 650), v(2, '2 L', 1490)], choice_ids: [], available_delivery: true, available_counter: true, available_table: true },
-        { id: 6, name: 'Suco natural', category_id: 3, enabled: false, variations: [v(1, '400 ml', 990)], choice_ids: [], available_delivery: false, available_counter: true, available_table: true },
+        { id: 1, name: 'Produto exemplo 1', category_id: 1, enabled: true, variations: [v(1, 'Único', 2490)], choice_ids: [1, 2], available_delivery: true, available_counter: true, available_table: true },
+        { id: 2, name: 'Produto exemplo 2', category_id: 1, enabled: true, variations: [v(1, 'Pequeno', 1990), v(2, 'Grande', 3990)], choice_ids: [2], available_delivery: true, available_counter: true, available_table: true },
+        { id: 3, name: 'Produto exemplo 3', category_id: 2, enabled: true, variations: [v(1, 'Único', 1590)], choice_ids: [1], available_delivery: true, available_counter: true, available_table: true },
+        { id: 4, name: 'Produto exemplo 4', category_id: 2, enabled: true, variations: [v(1, 'Unidade', 650), v(2, 'Pacote com 6', 3490)], choice_ids: [], available_delivery: true, available_counter: true, available_table: true },
+        { id: 5, name: 'Kit com 3 itens', category_id: 3, enabled: true, variations: [v(1, 'Único', 5990)], choice_ids: [2], available_delivery: true, available_counter: true, available_table: false },
+        { id: 6, name: 'Produto indisponível', category_id: 2, enabled: false, variations: [v(1, 'Único', 990)], choice_ids: [], available_delivery: false, available_counter: true, available_table: true },
       ],
       districts: [
         { id: 1, name: 'Centro', fee: 500, courier_value: 400, enabled: true },
@@ -255,7 +255,7 @@
   const incomingQueue = [];
   function showIncomingOrder(sale) {
     if (!incomingQueue.includes(sale.id)) incomingQueue.push(sale.id);
-    // O cardapio de demonstracao usa o mesmo dialogo do PDV. Enquanto o cliente
+    // O catálogo de demonstração usa o mesmo dialogo do PDV. Enquanto o cliente
     // estiver concluindo um Pix, mantenha o pedido na fila para nao substituir o
     // QR Code pela janela de "novo pedido".
     if (window.OpenPDVCheckoutActive) return;
@@ -347,7 +347,7 @@
     const paymentSummary = s.totals?.paid > 0 && s.totals?.remaining > 0 ? `Sinal ${brl(s.totals.paid)} · falta ${brl(s.totals.remaining)}` : s.payments?.length ? s.payments.map((payment) => paymentById(payment.payment_type_id)?.name || 'Pagamento').join(' + ') : 'Pagamento pendente';
     const preview = s.items.slice(0, 3).map((l) => `${l.quantity}× ${l.name}`).join(' · ') + (s.items.length > 3 ? ` · +${s.items.length - 3}` : '');
     return `<article class="order ${toneOf(st)} ${late ? 'late' : ''}" draggable="true" data-sale="${s.id}" aria-label="Pedido ${s.number}, ${esc(cust ? cust.name : 'sem cliente')}">
-      <header class="order-head"><div class="order-id"><span class="order-num">#${s.number}</span>${s.origin === 'site' ? '<span class="origin" title="Pedido feito pelo cardápio digital">Site</span>' : ''}${s.external_order_id && s.origin !== 'site' ? `<span class="external-id">${esc(s.external_order_id)}</span>` : ''}</div><span class="money order-total">${brl(s.totals.total)}</span></header>
+      <header class="order-head"><div class="order-id"><span class="order-num">#${s.number}</span>${s.origin === 'site' ? '<span class="origin" title="Pedido feito pelo catálogo online">Site</span>' : ''}${s.external_order_id && s.origin !== 'site' ? `<span class="external-id">${esc(s.external_order_id)}</span>` : ''}</div><span class="money order-total">${brl(s.totals.total)}</span></header>
       <h3 class="order-cust">${esc(cust ? cust.name : s.customer_label || 'Sem cliente')}</h3>
       ${preview ? `<p class="order-items">${esc(preview)}</p>` : ''}
       ${s.address ? `<p class="order-address">${ic('pin')}<span>${esc(s.address)}</span></p>` : ''}
@@ -578,7 +578,7 @@
       ${groups.map((g) => `<fieldset class="choice-group" data-group="${g.id}"><legend>${esc(g.name)} <span class="chip ${g.min ? 'warn' : ''}">${g.min ? 'Obrigatório · ' : ''}${g.min ? g.min + ' a ' : 'até '}${g.max}</span></legend>
         ${g.options.map((o) => `<label class="check"><input type="checkbox" value="${o.id}"> <span style="flex:1">${esc(o.name)}</span> ${o.price ? '<span class="money muted">+' + brl(o.price) + '</span>' : ''}</label>`).join('')}
         <div class="field-error" hidden></div></fieldset>`).join('')}
-      <div class="row"><label class="field">Quantidade<input type="number" id="qty" min="1" value="1" style="width:96px"></label><label class="field grow">Observação<input id="lineNotes" placeholder="Ex.: sem cebola"></label></div>
+      <div class="row"><label class="field">Quantidade<input type="number" id="qty" min="1" value="1" style="width:96px"></label><label class="field grow">Observação<input id="lineNotes" placeholder="Ex.: detalhes do item"></label></div>
       <div class="modal-actions"><button id="cancel">Cancelar</button><button class="primary" id="ok">${ic('plus')}Adicionar ao pedido</button></div>`, (box) => {
       $('#cancel', box).onclick = closeModal;
       $$('.choice-group', box).forEach((gEl) => gEl.addEventListener('change', () => {
@@ -661,9 +661,9 @@
   }
 
   // Menu management (R-009)
-  views.cardapio = function () {
+  views.catalogo = function () {
     const cats = [...db.categories].sort((a, b) => a.order - b.order);
-    return pageHead('Cardápio', `${db.items.length} produtos em ${db.categories.length} categorias`, `<button class="primary" data-edit-item="new">${ic('plus')}Cadastrar produto</button>`) + `<div class="row">
+    return pageHead('Catálogo', `${db.items.length} produtos em ${db.categories.length} categorias`, `<button class="primary" data-edit-item="new">${ic('plus')}Cadastrar produto</button>`) + `<div class="row">
       <div class="card" style="width:280px"><h2 class="section-title">Categorias</h2>
         ${cats.map((c) => `<div class="cart-line"><span>${esc(c.name)}</span><label><input type="checkbox" data-cat-toggle="${c.id}" ${c.enabled ? 'checked' : ''}> ${c.enabled ? 'Ativa' : 'Inativa'}</label></div>`).join('')}
         <form id="catForm" class="row" style="margin-top:8px"><input id="catName" placeholder="Nova categoria" class="grow"><button>Adicionar</button></form>
@@ -678,7 +678,7 @@
           <td><label><input type="checkbox" data-item-toggle="${i.id}" ${i.enabled ? 'checked' : ''}> ${i.enabled ? 'Ativo' : 'Inativo'}</label></td><td><button class="small" data-edit-item="${i.id}">Editar</button></td></tr>`).join('')}
         </tbody></table></div></div>`;
   };
-  function mountCardapio(root) {
+  function mountCatalogo(root) {
     $('#catForm', root).onsubmit = (e) => { e.preventDefault(); const n = $('#catName', root).value.trim(); if (!n) return; db.categories.push({ id: uid(db.categories, 'id'), name: n, order: db.categories.length + 1, enabled: true }); save(); render(); };
     root.addEventListener('change', (e) => {
       const t = e.target;
@@ -1005,13 +1005,13 @@
         <div class="stack">${hoursRows}</div>
         <button class="primary" id="saveOpeningHours">Salvar horário de funcionamento</button>
         <hr style="margin:var(--s-5) 0;border:0;border-top:1px solid var(--line)">
-        <h2 class="section-title">Agendamento no cardápio digital</h2>
+        <h2 class="section-title">Agendamento no catálogo online</h2>
         <label class="check"><input type="checkbox" id="scheduleEnabled" ${db.store.scheduling.enabled ? 'checked' : ''}> Exigir agendamento para entregas</label>
         <p class="muted">Quando ativado, o cliente escolhe uma data e um horário antes de enviar. Pedidos agendados entram na coluna Agendamento.</p>
         <div class="row"><label class="field">Primeiro horário<input type="time" id="scheduleStart" value="${esc(db.store.scheduling.start)}"></label><label class="field">Último horário<input type="time" id="scheduleEnd" value="${esc(db.store.scheduling.end)}"></label></div>
         <div class="row"><label class="field">Intervalo entre horários<select id="scheduleInterval">${[15, 20, 30, 45, 60].map((n) => `<option value="${n}" ${n === Number(db.store.scheduling.interval_minutes) ? 'selected' : ''}>${n} min</option>`).join('')}</select></label><label class="field">Antecedência mínima<input type="number" id="scheduleLead" min="180" max="1440" step="15" value="${Number(db.store.scheduling.lead_minutes) || 0}"></label></div>
         <div class="row"><label class="field">Dias disponíveis à frente<input type="number" id="scheduleDays" min="1" max="60" value="${Number(db.store.scheduling.advance_days) || 7}"></label><label class="field">Pedido mínimo em produtos (R$), mais frete<input id="scheduleMinimum" inputmode="decimal" value="${centsToInput(db.store.scheduling.minimum || 0)}"></label></div>
-        <h3>Medição do cardápio</h3><label class="field">Meta Pixel ID<input id="menuPixel" inputmode="numeric" value="${esc(db.store.tracking?.pixel || '')}"></label><label class="field">Google Tag Manager<input id="menuGtm" placeholder="GTM-XXXXXXX" value="${esc(db.store.tracking?.gtm || '')}"></label>
+        <h3>Medição do catálogo</h3><label class="field">Meta Pixel ID<input id="menuPixel" inputmode="numeric" value="${esc(db.store.tracking?.pixel || '')}"></label><label class="field">Google Tag Manager<input id="menuGtm" placeholder="GTM-XXXXXXX" value="${esc(db.store.tracking?.gtm || '')}"></label>
         <button class="primary" id="saveTracking">Salvar medição</button>
         <button class="primary" id="saveScheduling">Salvar regras de agendamento</button></div></div>`;
   };
@@ -1068,7 +1068,7 @@
   }
 
   // ---------- router ----------
-  const mounts = { pedidos: mountKanban, novo: mountNovo, busca: mountBusca, cardapio: mountCardapio, clientes: mountClientes, entrega: mountEntrega, caixa: mountCaixa, relatorios: mountRelatorios, config: mountConfig };
+  const mounts = { pedidos: mountKanban, novo: mountNovo, busca: mountBusca, catalogo: mountCatalogo, clientes: mountClientes, entrega: mountEntrega, caixa: mountCaixa, relatorios: mountRelatorios, config: mountConfig };
   function route() { return (location.hash.replace(/^#\//, '').split('?')[0]) || 'pedidos'; }
   function render() {
     const r = views[route()] ? route() : 'pedidos';

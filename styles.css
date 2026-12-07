@@ -514,7 +514,7 @@ body.cloud-locked .topbar, body.cloud-locked .layout { display: none; }
 #logoutBtn { color: var(--on-topbar); min-height: 32px; }
 #logoutBtn:hover { background: rgba(255, 255, 255, .12); }
 
-/* fotos do cardápio */
+/* fotos do catálogo */
 .product-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); background: var(--surface-2); }
 .prod-cell { display: inline-flex; align-items: center; gap: var(--s-3); }
 .thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--surface-2); flex: none; }

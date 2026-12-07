@@ -1,9 +1,9 @@
 {
   "source": {
-    "origin": "Cardápio de exemplo fictício do OpenPDV. Troque pelos produtos da sua loja."
+    "origin": "Catálogo de exemplo fictício do OpenPDV. Troque pelos produtos da sua loja."
   },
   "store": {
-    "name": "Lanchonete Exemplo",
+    "name": "Loja Exemplo",
     "address": "Rua Exemplo, 100",
     "city": "Cidade Exemplo",
     "state": "UF",
@@ -13,58 +13,58 @@
   },
   "categories": [
     {
-      "key": "lanches",
-      "name": "Lanches",
+      "key": "destaques",
+      "name": "Destaques",
       "sort": 0,
       "enabled": true
     },
     {
-      "key": "porcoes",
-      "name": "Porções",
+      "key": "cat-a",
+      "name": "Categoria A",
       "sort": 1,
       "enabled": true
     },
     {
-      "key": "combos",
-      "name": "Combos",
+      "key": "cat-b",
+      "name": "Categoria B",
       "sort": 2,
       "enabled": true
     },
     {
-      "key": "bebidas",
-      "name": "Bebidas",
+      "key": "kits",
+      "name": "Kits",
       "sort": 3,
       "enabled": true
     },
     {
-      "key": "sobremesas",
-      "name": "Sobremesas",
+      "key": "extras",
+      "name": "Extras",
       "sort": 4,
       "enabled": true
     }
   ],
   "option_groups": [
     {
-      "key": "ponto",
-      "name": "Ponto da carne",
+      "key": "opcao",
+      "name": "Escolha uma opção",
       "min": 1,
       "max": 1,
       "calc_method": "1",
       "items": [
         {
-          "name": "Ao ponto",
+          "name": "Opção A",
           "extra_price": 0,
           "enabled": true,
           "sort": 0
         },
         {
-          "name": "Bem passado",
+          "name": "Opção B",
           "extra_price": 0,
           "enabled": true,
           "sort": 1
         },
         {
-          "name": "Mal passado",
+          "name": "Opção C",
           "extra_price": 0,
           "enabled": true,
           "sort": 2
@@ -75,128 +75,77 @@
       "key": "adicionais",
       "name": "Adicionais",
       "min": 0,
-      "max": 4,
-      "calc_method": "1",
-      "items": [
-        {
-          "name": "Bacon",
-          "extra_price": 400,
-          "enabled": true,
-          "sort": 0
-        },
-        {
-          "name": "Queijo extra",
-          "extra_price": 300,
-          "enabled": true,
-          "sort": 1
-        },
-        {
-          "name": "Ovo",
-          "extra_price": 250,
-          "enabled": true,
-          "sort": 2
-        },
-        {
-          "name": "Cebola caramelizada",
-          "extra_price": 300,
-          "enabled": true,
-          "sort": 3
-        }
-      ]
-    },
-    {
-      "key": "molhos",
-      "name": "Molhos",
-      "min": 0,
       "max": 3,
       "calc_method": "1",
       "items": [
         {
-          "name": "Maionese da casa",
-          "extra_price": 0,
+          "name": "Adicional 1",
+          "extra_price": 300,
           "enabled": true,
           "sort": 0
         },
         {
-          "name": "Ketchup",
-          "extra_price": 0,
+          "name": "Adicional 2",
+          "extra_price": 500,
           "enabled": true,
           "sort": 1
         },
         {
-          "name": "Mostarda",
-          "extra_price": 0,
+          "name": "Adicional 3",
+          "extra_price": 800,
           "enabled": true,
           "sort": 2
-        },
-        {
-          "name": "Barbecue",
-          "extra_price": 150,
-          "enabled": true,
-          "sort": 3
         }
       ]
     },
     {
-      "key": "sabores",
-      "name": "Sabores do pastel",
-      "min": 1,
+      "key": "embalagem",
+      "name": "Embalagem",
+      "min": 0,
       "max": 1,
       "calc_method": "1",
       "items": [
         {
-          "name": "Carne",
+          "name": "Embalagem simples",
           "extra_price": 0,
           "enabled": true,
           "sort": 0
         },
         {
-          "name": "Queijo",
-          "extra_price": 0,
+          "name": "Embalagem para presente",
+          "extra_price": 500,
           "enabled": true,
           "sort": 1
-        },
-        {
-          "name": "Frango com catupiry",
-          "extra_price": 0,
-          "enabled": true,
-          "sort": 2
-        },
-        {
-          "name": "Pizza",
-          "extra_price": 0,
-          "enabled": true,
-          "sort": 3
         }
       ]
     },
     {
-      "key": "refri",
-      "name": "Refrigerante do combo",
-      "min": 1,
-      "max": 1,
+      "key": "kit",
+      "name": "Itens do kit",
+      "min": 3,
+      "max": 3,
       "calc_method": "1",
       "items": [
         {
-          "name": "Cola",
+          "name": "Item 1",
           "extra_price": 0,
           "enabled": true,
           "sort": 0
         },
         {
-          "name": "Guaraná",
+          "name": "Item 2",
           "extra_price": 0,
           "enabled": true,
           "sort": 1
         },
         {
-          "name": "Laranja",
+          "name": "Item 3",
           "extra_price": 0,
           "enabled": true,
           "sort": 2
         },
         {
-          "name": "Sem açúcar",
+          "name": "Item 4",
           "extra_price": 0,
           "enabled": true,
           "sort": 3
@@ -207,9 +156,9 @@
   "products": [
     {
       "key": "p1",
-      "name": "Hambúrguer clássico",
-      "description": "Pão, carne 150 g, queijo, alface e tomate.",
-      "category_key": "lanches",
+      "name": "Produto exemplo 1",
+      "description": "Descrição curta do produto.",
+      "category_key": "destaques",
       "enabled": true,
       "variations": [
         {
@@ -219,145 +168,154 @@
         }
       ],
       "group_keys": [
-        "ponto",
+        "opcao",
         "adicionais",
-        "molhos"
+        "embalagem"
       ],
       "sort": 0
     },
     {
       "key": "p2",
-      "name": "Cheeseburger duplo",
-      "description": "Duas carnes de 120 g, cheddar e picles.",
-      "category_key": "lanches",
+      "name": "Produto exemplo 2",
+      "description": "Disponível em três tamanhos.",
+      "category_key": "destaques",
       "enabled": true,
       "variations": [
         {
-          "name": "Único",
-          "price": 3190,
+          "name": "Pequeno",
+          "price": 1990,
           "sort": 0
+        },
+        {
+          "name": "Médio",
+          "price": 2990,
+          "sort": 1
+        },
+        {
+          "name": "Grande",
+          "price": 3990,
+          "sort": 2
         }
       ],
       "group_keys": [
-        "ponto",
-        "adicionais",
-        "molhos"
+        "opcao",
+        "embalagem"
       ],
       "sort": 1
     },
     {
       "key": "p3",
-      "name": "Sanduíche de frango",
-      "description": "Frango grelhado, queijo e salada.",
-      "category_key": "lanches",
+      "name": "Produto exemplo 3",
+      "description": "",
+      "category_key": "cat-a",
       "enabled": true,
       "variations": [
         {
           "name": "Único",
-          "price": 2290,
+          "price": 1590,
           "sort": 0
         }
       ],
       "group_keys": [
-        "adicionais",
-        "molhos"
+        "adicionais"
       ],
       "sort": 2
     },
     {
       "key": "p4",
-      "name": "Pastel",
-      "description": "Massa crocante, recheio à escolha.",
-      "category_key": "lanches",
-      "enabled": true,
-      "variations": [
-        {
-          "name": "Médio",
-          "price": 1090,
-          "sort": 0
-        },
-        {
-          "name": "Grande",
-          "price": 1490,
-          "sort": 1
-        }
-      ],
-      "group_keys": [
-        "sabores"
-      ],
-      "sort": 3
-    },
-    {
-      "key": "p5",
-      "name": "Batata frita",
-      "description": "Batata palito sequinha.",
-      "category_key": "porcoes",
-      "enabled": true,
-      "variations": [
-        {
-          "name": "Pequena",
-          "price": 1290,
-          "sort": 0
-        },
-        {
-          "name": "Média",
-          "price": 1790,
-          "sort": 1
-        },
-        {
-          "name": "Grande",
-          "price": 2390,
-          "sort": 2
-        }
-      ],
-      "group_keys": [
-        "molhos"
-      ],
-      "sort": 4
-    },
-    {
-      "key": "p6",
-      "name": "Anéis de cebola",
-      "description": "Porção com 12 unidades.",
-      "category_key": "porcoes",
+      "name": "Produto exemplo 4",
+      "description": "",
+      "category_key": "cat-a",
       "enabled": true,
       "variations": [
         {
           "name": "Único",
-          "price": 1890,
+          "price": 890,
+          "sort": 0
+        }
+      ],
+      "group_keys": [],
+      "sort": 3
+    },
+    {
+      "key": "p5",
+      "name": "Produto exemplo 5",
+      "description": "",
+      "category_key": "cat-a",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Unidade",
+          "price": 650,
+          "sort": 0
+        },
+        {
+          "name": "Pacote com 6",
+          "price": 3490,
+          "sort": 1
+        }
+      ],
+      "group_keys": [],
+      "sort": 4
+    },
+    {
+      "key": "p6",
+      "name": "Produto exemplo 6",
+      "description": "",
+      "category_key": "cat-b",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Único",
+          "price": 4590,
           "sort": 0
         }
       ],
       "group_keys": [
-        "molhos"
+        "embalagem"
       ],
       "sort": 5
     },
     {
       "key": "p7",
-      "name": "Combo clássico",
-      "description": "Hambúrguer clássico, batata pequena e refrigerante lata.",
-      "category_key": "combos",
+      "name": "Produto exemplo 7",
+      "description": "",
+      "category_key": "cat-b",
       "enabled": true,
       "variations": [
         {
           "name": "Único",
-          "price": 3990,
+          "price": 1290,
           "sort": 0
         }
       ],
-      "group_keys": [
-        "ponto",
-        "refri",
-        "molhos"
-      ],
+      "group_keys": [],
       "sort": 6
     },
     {
       "key": "p8",
-      "name": "Combo família",
-      "description": "4 hambúrgueres clássicos, batata grande e refrigerante 2 L.",
-      "category_key": "combos",
+      "name": "Kit com 3 itens",
+      "description": "Escolha 3 itens (pode repetir).",
+      "category_key": "kits",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Único",
+          "price": 5990,
+          "sort": 0
+        }
+      ],
+      "group_keys": [
+        "kit",
+        "embalagem"
+      ],
+      "sort": 7
+    },
+    {
+      "key": "p9",
+      "name": "Kit completo",
+      "description": "Todos os itens da linha.",
+      "category_key": "kits",
       "enabled": true,
       "variations": [
         {
@@ -367,42 +325,20 @@
         }
       ],
       "group_keys": [
-        "refri",
-        "molhos"
+        "embalagem"
       ],
-      "sort": 7
-    },
-    {
-      "key": "p9",
-      "name": "Refrigerante",
-      "description": "",
-      "category_key": "bebidas",
-      "enabled": true,
-      "variations": [
-        {
-          "name": "Lata 350 ml",
-          "price": 650,
-          "sort": 0
-        },
-        {
-          "name": "Garrafa 2 L",
-          "price": 1490,
-          "sort": 1
-        }
-      ],
-      "group_keys": [],
       "sort": 8
     },
     {
       "key": "p10",
-      "name": "Suco natural",
-      "description": "Laranja, limão ou maracujá.",
-      "category_key": "bebidas",
+      "name": "Taxa de montagem",
+      "description": "Serviço opcional.",
+      "category_key": "extras",
       "enabled": true,
       "variations": [
         {
-          "name": "400 ml",
-          "price": 990,
+          "name": "Único",
+          "price": 1000,
           "sort": 0
         }
       ],
@@ -411,51 +347,19 @@
     },
     {
       "key": "p11",
-      "name": "Água mineral",
-      "description": "",
-      "category_key": "bebidas",
-      "enabled": true,
+      "name": "Produto indisponível",
+      "description": "Exemplo de produto desativado.",
+      "category_key": "extras",
+      "enabled": false,
       "variations": [
         {
-          "name": "500 ml",
-          "price": 400,
+          "name": "Único",
+          "price": 990,
           "sort": 0
         }
       ],
       "group_keys": [],
       "sort": 10
-    },
-    {
-      "key": "p12",
-      "name": "Brownie",
-      "description": "Com calda de chocolate.",
-      "category_key": "sobremesas",
-      "enabled": true,
-      "variations": [
-        {
-          "name": "Único",
-          "price": 1190,
-          "sort": 0
-        }
-      ],
-      "group_keys": [],
-      "sort": 11
-    },
-    {
-      "key": "p13",
-      "name": "Milk-shake",
-      "description": "Chocolate, morango ou baunilha.",
-      "category_key": "sobremesas",
-      "enabled": false,
-      "variations": [
-        {
-          "name": "400 ml",
-          "price": 1690,
-          "sort": 0
-        }
-      ],
-      "group_keys": [],
-      "sort": 12
     }
   ],
   "payment_types": [
@@ -488,39 +392,32 @@
       "sort": 3
     },
     {
-      "name": "Vale-refeição",
-      "allows_change": false,
-      "on_the_arm": false,
-      "enabled": true,
-      "sort": 4
-    },
-    {
       "name": "Fiado",
       "allows_change": false,
       "on_the_arm": true,
       "enabled": true,
-      "sort": 5
+      "sort": 4
     },
     {
       "name": "Pago Online",
       "allows_change": false,
       "on_the_arm": false,
       "enabled": true,
-      "sort": 6
+      "sort": 5
     },
     {
       "name": "Pago - iFood",
       "allows_change": false,
       "on_the_arm": false,
       "enabled": true,
-      "sort": 7
+      "sort": 6
     },
     {
       "name": "Pago Online - 99Food",
       "allows_change": false,
       "on_the_arm": false,
       "enabled": true,
-      "sort": 8
+      "sort": 7
     }
   ],
   "districts": [

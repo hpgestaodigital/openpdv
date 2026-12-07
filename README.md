@@ -1,10 +1,10 @@
 # OpenPDV
 
-PDV web para restaurantes, lanchonetes e delivery, em JavaScript puro (sem build, sem dependências npm), com banco no [Supabase](https://supabase.com).
+PDV web para qualquer tipo de loja com delivery ou retirada (comércio, farmácia, pet shop, floricultura, alimentação e outros), em JavaScript puro (sem build, sem dependências npm), com banco no [Supabase](https://supabase.com).
 
 - **Pedidos em kanban** com etapas configuráveis, alerta sonoro, tempo limite e arrastar e soltar.
 - **Novo pedido**: busca de cliente, delivery/balcão/mesa/ficha, taxa por bairro, agendamento, variações e complementos, vários pagamentos, troco e fiado.
-- **Cardápio digital público** (`/c/<slug-da-loja>`) com login do cliente, agendamento e pagamento online opcional.
+- **Catálogo online público** (`/c/<slug-da-loja>`) com login do cliente, agendamento e pagamento online opcional.
 - **Caixa**: abertura, sangria, reforço, fechamento (às cegas opcional) e relatório de vendas.
 - **Despacho e motoboys**: mapa, rotas, acerto do dia (diária ou por turno) e **app do entregador** (PWA).
 - **Impressão** de comandas de 42 colunas com editor de modelos e agente local ESC/POS.
@@ -25,7 +25,7 @@ cd openpdv
 npm run dev
 ```
 
-Abra http://localhost:5173. Com `url` e `key` vazios em `config.js`, o PDV abre em **modo local**: sem login, com a loja fictícia de exemplo e os dados guardados só no navegador. Serve para conhecer o sistema. O cardápio público e o app do entregador precisam do Supabase.
+Abra http://localhost:5173. Com `url` e `key` vazios em `config.js`, o PDV abre em **modo local**: sem login, com a loja fictícia de exemplo e os dados guardados só no navegador. Serve para conhecer o sistema. O catálogo público e o app do entregador precisam do Supabase.
 
 Testes: `npm test`.
 
@@ -35,18 +35,18 @@ Tudo o que identifica a loja fica em **[`config.js`](config.js)**:
 
 | Campo | Para quê |
 |---|---|
-| `brand.name`, `brand.appName` | nome da loja (PDV, cardápio, comanda, app do entregador) e do sistema |
-| `brand.logo`, `brand.cover` | logo e capa do cardápio. Coloque seus arquivos em `assets/brand/` |
-| `brand.colors` | cor primária opcional (o padrão está em `styles.css` e `cardapio.css`) |
+| `brand.name`, `brand.appName` | nome da loja (PDV, catálogo, comanda, app do entregador) e do sistema |
+| `brand.logo`, `brand.cover` | logo e capa do catálogo. Coloque seus arquivos em `assets/brand/` |
+| `brand.colors` | cor primária opcional (o padrão está em `styles.css` e `catalogo.css`) |
 | `brand.website` | rodapé da comanda (vazio = não imprime) |
 | `store.*` | endereço, bairro, cidade, CNPJ e telefone de exemplo, frete padrão de bairro novo e diária padrão do entregador (centavos) |
 | `url`, `key` | conexão com o Supabase (seção 3) |
 | `mapCity`, `storeAddress`, `googleMapsKey` | mapa do despacho |
-| `publicMenuUrl`, `defaultMenuSlug` | endereço público do cardápio |
+| `publicMenuUrl`, `defaultMenuSlug` | endereço público do catálogo |
 | `authEmailDomain` | domínio dos e-mails técnicos de clientes e entregadores |
-| `seedUrl` | cardápio importado ao cadastrar a loja (padrão: [`seed/demo-menu.json`](seed/demo-menu.json), fictício) |
+| `seedUrl` | catálogo importado ao cadastrar a loja (padrão: [`seed/demo-catalog.json`](seed/demo-catalog.json), fictício) |
 
-Os dados reais da loja (endereço, CNPJ, bairros, fretes, formas de pagamento, horários) são editados depois dentro do próprio PDV, em **Configurações**, **Entrega** e **Cardápio**.
+Os dados reais da loja (endereço, CNPJ, bairros, fretes, formas de pagamento, horários) são editados depois dentro do próprio PDV, em **Configurações**, **Entrega** e **Catálogo**.
 
 Valores do `config.js` são públicos (vão para o navegador). **Segredos ficam só no `.env` do servidor** (veja [`.env.example`](.env.example)).
 
@@ -57,9 +57,9 @@ Valores do `config.js` são públicos (vão para o navegador). **Segredos ficam 
    - pela CLI: `npx supabase login`, `npx supabase link --project-ref <ref-do-projeto>` e `npx supabase db push`; ou
    - pelo painel: **SQL Editor**, colando e executando cada arquivo na ordem do nome.
 3. Em **Project Settings → Data API → Exposed schemas**, adicione o schema **`openpdv`**.
-4. Em **Authentication → URL Configuration**, defina o **Site URL** (ex.: `http://localhost:5173` para testar, depois o seu domínio) e inclua o endereço do cardápio em **Redirect URLs**.
+4. Em **Authentication → URL Configuration**, defina o **Site URL** (ex.: `http://localhost:5173` para testar, depois o seu domínio) e inclua o endereço do catálogo em **Redirect URLs**.
 5. Em **Project Settings → API**, copie a **Project URL** e a chave **publishable** (ou `anon`) para `url` e `key` do `config.js`. A chave **service_role** vai só no `.env` do servidor (`SUPABASE_SERVICE_ROLE_KEY`).
-6. Rode `npm run dev`, clique em **Criar conta**, confirme o e-mail e cadastre a loja. Deixe marcado *Importar o cardápio de exemplo* para começar com produtos fictícios.
+6. Rode `npm run dev`, clique em **Criar conta**, confirme o e-mail e cadastre a loja. Deixe marcado *Importar o catálogo de exemplo* para começar com produtos fictícios.
 
 Os dados de cada loja ficam isolados por regras de segurança por linha (RLS): cada usuário só vê as lojas de que é dono.
 
@@ -67,7 +67,7 @@ Horário de funcionamento, agendamento e numeração diária usam o fuso `Americ
 
 ## 4. Publicar
 
-O build gera `publish/out` com o cardápio na raiz e o PDV em `/pdv/`.
+O build gera `publish/out` com o catálogo na raiz e o PDV em `/pdv/`.
 
 **Docker / servidor Node (recomendado: suporta todas as integrações)**
 
@@ -102,9 +102,9 @@ Cada integração usa **a sua própria conta** e fica desligada até você preen
 2. Em **Integrações → Chave de API**, gere a chave e coloque em `ASAAS_API_KEY`; `ASAAS_ENV=sandbox` ou `production`.
 3. Gere um segredo longo para `ASAAS_WEBHOOK_SECRET` (ex.: `openssl rand -hex 24`) e defina `PUBLIC_URL` (ou `ASAAS_WEBHOOK_URL`) e `SUPABASE_SERVICE_ROLE_KEY`.
 4. Cadastre o webhook no Asaas em **Integrações → Webhooks**: URL `https://<seu-domínio>/api/payments/asaas/webhook`, *Token de autenticação* igual ao `ASAAS_WEBHOOK_SECRET` e os eventos de cobrança (`PAYMENT_*`). Alternativa automática: logado no PDV como dono da loja, faça `POST /api/integrations/status` (com o token de sessão); o servidor confere a aprovação da conta e cria ou corrige o webhook. Em **Integrações → Asaas** o PDV mostra se a API e o webhook estão prontos.
-5. Teste no sandbox: faça um pedido agendado ou com pagamento online no cardápio e pague pelo painel do sandbox.
+5. Teste no sandbox: faça um pedido agendado ou com pagamento online no catálogo e pague pelo painel do sandbox.
 
-Pedidos agendados no cardápio pedem um sinal online de 50%; o restante fica como saldo a cobrar na entrega.
+Pedidos agendados no catálogo pedem um sinal online de 50%; o restante fica como saldo a cobrar na entrega.
 
 ### iFood
 
@@ -137,8 +137,8 @@ O navegador nunca recebe a chave do WAHA: o PDV chama `/api/waha/send`, que exig
 
 1. No Gerenciador de Eventos da Meta (https://business.facebook.com/events_manager), crie um Pixel e gere um token da **API de Conversões**.
 2. Preencha `META_PIXEL_ID`, `META_ACCESS_TOKEN` e `META_GRAPH_VERSION` (ex.: `v21.0`).
-3. No PDV, em **Configurações → Medição do cardápio**, informe o Pixel ID e, se usar, o ID do Google Tag Manager (`GTM-…`).
-4. Os eventos só são enviados quando o visitante aceita no aviso de privacidade do cardápio.
+3. No PDV, em **Configurações → Medição do catálogo**, informe o Pixel ID e, se usar, o ID do Google Tag Manager (`GTM-…`).
+4. Os eventos só são enviados quando o visitante aceita no aviso de privacidade do catálogo.
 
 ### App do entregador
 
@@ -156,16 +156,16 @@ O editor em **Impressões** gera os modelos por setor e pode imprimir pelo diál
 |---|---|
 | `index.html`, `app.js`, `features.js`, `dispatch.js`, `styles.css` | PDV |
 | `cloud.js`, `cloud-map.js` | login, sincronização e mapeamento com o Supabase |
-| `cardapio.html`, `cardapio.js`, `cardapio.css` | cardápio digital público |
+| `catalogo.html`, `catalogo.js`, `catalogo.css` | catálogo online público |
 | `entregador.*` | app do entregador (PWA) |
 | `print-layout.js`, `print-agent/` | comandas e agente de impressão |
 | `api/`, `lib/` | funções de servidor (formato Vercel, também servidas por `prod-server.mjs`) |
 | `supabase/migrations/` | schema `openpdv`, RLS e funções do banco |
-| `seed/demo-menu.json` | cardápio fictício de exemplo |
+| `seed/demo-catalog.json` | catálogo fictício de exemplo |
 | `publish/` | build para publicação |
 
 ## Segurança
 
 - Nunca coloque a chave `service_role`, tokens ou senhas em `config.js` nem no Git.
-- O cardápio público não acessa tabelas: tudo passa por funções do banco que recalculam preço, taxa e total.
+- O catálogo público não acessa tabelas: tudo passa por funções do banco que recalculam preço, taxa e total.
 - Relate vulnerabilidades abrindo uma issue sem detalhes sensíveis e pedindo um canal privado.

@@ -1,5 +1,5 @@
 -- Permite repetir a mesma opção em grupos "por quantidade" (max_choices maior que o número de opções do grupo):
--- Ex.: combos com 12 unidades de 8 sabores, bebidas, recheios. Em grupos normais continua valendo "cada opção uma vez".
+-- Ex.: kits com 12 unidades escolhidas entre 8 opções. Em grupos normais continua valendo "cada opção uma vez".
 -- Remenda place_public_order por substituição de trechos
 -- (cada troca é conferida: se o trecho não existir, a migração falha em vez de ficar pela metade).
 do $mig$

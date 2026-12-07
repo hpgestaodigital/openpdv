@@ -56,7 +56,7 @@ const body = { name: 'Fulano', cpfCnpj: '123.456.789-09', value: 10, externalRef
   const cardCall = calls.find((c) => c.url.endsWith('/payments')); assert.equal(JSON.parse(cardCall.opts.body).billingType, 'CREDIT_CARD'); ok('cartão: cria cobrança e devolve a fatura hospedada do Asaas');
 
   r = await run('../api/payments/asaas/pix.js', { headers: { ...auth, authorization: 'Bearer token-cliente' }, body });
-  assert.equal(r.code, 401); ok('pix: login do cardápio não autoriza uma cobrança administrativa');
+  assert.equal(r.code, 401); ok('pix: login do catálogo não autoriza uma cobrança administrativa');
 
   const publicBody = { orderId: '11111111-1111-4111-8111-111111111111', orderToken: 'a'.repeat(48), cpfCnpj: '52998224725' };
   calls.length = 0;

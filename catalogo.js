@@ -1,4 +1,4 @@
-/* Cardápio digital público — cliente final.
+/* Catálogo online público — cliente final.
  * Só fala com o banco por 3 funções públicas (public_menu, place_public_order, public_order_status).
  * O servidor recalcula preço, taxa e total: o que aparece aqui é só conferência para o cliente.
  */
@@ -30,11 +30,11 @@
   };
   const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
-  if (!CFG.url || !CFG.key) { app.innerHTML = '<p class="boot">Cardápio ainda não configurado: preencha url e key do Supabase em config.js.</p>'; return; }
+  if (!CFG.url || !CFG.key) { app.innerHTML = '<p class="boot">Catálogo ainda não configurado: preencha url e key do Supabase em config.js.</p>'; return; }
   const sb = window.supabase.createClient(CFG.url, CFG.key, { db: { schema: 'openpdv' }, auth: { storageKey: 'openpdv-menu-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   const params = new URLSearchParams(location.search);
   const slug = ((location.pathname.match(/^\/c\/([^/]+)/) || [])[1] || params.get('loja') || CFG.defaultMenuSlug || 'minha-loja').toLowerCase();
-  const KEY = 'openpdv.cardapio.' + slug;
+  const KEY = 'openpdv.catalogo.' + slug;
   let menu = null, cart = [], customer = {}, lastOrder = null, trackTimer = null, lastFocus = null, onlinePayments = { asaas: false };
   const META_CONSENT = KEY + '.meta';
   let activeTracking = null;
@@ -73,7 +73,7 @@
         method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
         body: JSON.stringify({ event, slug, eventId, ...details }),
       }).catch(() => {});
-    } catch { /* o cardápio funciona sem medição */ }
+    } catch { /* o catálogo funciona sem medição */ }
   }
   const localDay = (date = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(date);
   const scheduleConfig = () => Object.assign({ enabled: false, start: '09:00', end: '21:00', interval_minutes: 30, lead_minutes: 60, advance_days: 7, minimum: 0 }, menu?.store?.scheduling || {});
@@ -128,21 +128,21 @@
 
   // ---------- página ----------
   function renderPage() {
-    const s = menu.store; document.title = `${s.name} · Cardápio digital`;
+    const s = menu.store; document.title = `${s.name} · Catálogo online`;
     const cats = menu.categories.filter((c) => menu.products.some((p) => p.category_id === c.id));
     const loose = menu.products.filter((p) => !p.category_id);
     const card = (p) => { const min = Math.min(...p.variations.map((v) => v.price)); return `<button type="button" class="product" data-product="${esc(p.id)}" aria-label="${esc(p.name)}, ${p.variations.length > 1 ? 'a partir de ' : ''}${brl(min)}. Escolher"><span class="p-body"><h3>${esc(p.name)}</h3>${p.description ? `<p>${esc(p.description)}</p>` : ''}<span class="price">${p.variations.length > 1 ? '<small>a partir de</small> ' : ''}${brl(min)}</span></span><span class="p-media${p.image ? '' : ' nophoto'}">${p.image ? `<img src="${esc(img(p.image))}" alt="" loading="lazy" width="104" height="104">` : ''}<span class="add" aria-hidden="true">${ico('plus')}</span></span></button>`; };
     const sections = [...cats.map((c) => ({ id: c.id, name: c.name, items: menu.products.filter((p) => p.category_id === c.id) })), ...(loose.length ? [{ id: 'outros', name: 'Outros', items: loose }] : [])];
     const recent = lastOrder && Date.now() - lastOrder.at < 6 * 3600e3;
-    app.innerHTML = `<header class="hero"><div class="cover-wrap"><img class="cover" src="${esc(img(CFG.brand?.cover || 'assets/brand/cover.svg'))}" alt="" onerror="this.style.display='none'"><div class="wrap brand-row"><img class="logo" src="${esc(img(CFG.brand?.logo || 'assets/brand/logo.svg'))}" alt="Logo ${esc(s.name)}"><div><p class="eyebrow">Cardápio digital</p><h1>${esc(s.name)}</h1></div></div></div>
+    app.innerHTML = `<header class="hero"><div class="cover-wrap"><img class="cover" src="${esc(img(CFG.brand?.cover || 'assets/brand/cover.svg'))}" alt="" onerror="this.style.display='none'"><div class="wrap brand-row"><img class="logo" src="${esc(img(CFG.brand?.logo || 'assets/brand/logo.svg'))}" alt="Logo ${esc(s.name)}"><div><p class="eyebrow">Catálogo online</p><h1>${esc(s.name)}</h1></div></div></div>
       <div class="wrap"><div class="info"><span class="status ${s.open ? '' : 'closed'}">${s.open ? 'Aberto agora' : 'Fechado no momento'}</span>
         <span class="fact">${ico('bike')}${s.scheduling?.enabled ? 'Entrega agendada' : `Entrega ~${s.delivery_minutes} min`}</span><span class="fact">${ico('store')}Retirada ~${s.pickup_minutes} min</span>
         ${s.phone ? `<a class="wa" href="https://wa.me/55${digits(s.phone)}" rel="noopener">${ico('phone')}${esc(s.phone)}</a>` : ''}</div>
-      ${s.open ? '<p class="banner">' + ico('bag') + (onlinePayments.asaas ? 'Peça por aqui e pague online com Pix ou cartão, ou na entrega.' : 'Peça por aqui para entrega ou retirada e pague na entrega.') + '</p>' : s.scheduling?.enabled ? '<p class="banner">' + ico('clock') + 'Estamos fechados agora, mas você pode deixar seu pedido agendado.</p>' : '<p class="banner alert" role="alert">Estamos fechados agora. Veja o cardápio à vontade; o pedido só pode ser enviado quando a loja abrir.</p>'}
+      ${s.open ? '<p class="banner">' + ico('bag') + (onlinePayments.asaas ? 'Peça por aqui e pague online com Pix ou cartão, ou na entrega.' : 'Peça por aqui para entrega ou retirada e pague na entrega.') + '</p>' : s.scheduling?.enabled ? '<p class="banner">' + ico('clock') + 'Estamos fechados agora, mas você pode deixar seu pedido agendado.</p>' : '<p class="banner alert" role="alert">Estamos fechados agora. Veja o catálogo à vontade; o pedido só pode ser enviado quando a loja abrir.</p>'}
       ${recent ? `<p class="banner soft">Seu último pedido foi o <b>#${esc(lastOrder.number)}</b>. <a href="?pedido=${esc(lastOrder.id)}">Acompanhar pedido</a></p>` : ''}</div></header>
       <nav class="cats" aria-label="Categorias"><div class="wrap">${sections.map((c) => `<a href="#cat-${esc(c.id)}" data-cat="${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></nav>
-      <main id="menu" class="wrap">${sections.map((c) => `<section class="section" id="cat-${esc(c.id)}" aria-labelledby="h-${esc(c.id)}"><h2 id="h-${esc(c.id)}">${esc(c.name)}</h2><div class="products">${c.items.map(card).join('')}</div></section>`).join('') || '<p class="empty">O cardápio está sendo atualizado. Volte em instantes.</p>'}
-        <p class="foot">Seu pedido vai direto para a cozinha.<br>Usamos seus dados só para este pedido.${s.privacy_url ? ` <a href="${esc(s.privacy_url)}" rel="noopener">Privacidade</a>` : ''}</p></main>
+      <main id="menu" class="wrap">${sections.map((c) => `<section class="section" id="cat-${esc(c.id)}" aria-labelledby="h-${esc(c.id)}"><h2 id="h-${esc(c.id)}">${esc(c.name)}</h2><div class="products">${c.items.map(card).join('')}</div></section>`).join('') || '<p class="empty">O catálogo está sendo atualizado. Volte em instantes.</p>'}
+        <p class="foot">Seu pedido vai direto para a loja.<br>Usamos seus dados só para este pedido.${s.privacy_url ? ` <a href="${esc(s.privacy_url)}" rel="noopener">Privacidade</a>` : ''}</p></main>
       <div class="bag-bar" id="bagBar" hidden><button type="button" class="btn primary" id="openBag" aria-label="Ver sacola"><span class="l"><span class="count" id="bagCount">0</span><span>Ver sacola</span></span><b id="bagTotal"></b></button></div>`;
     if (onlinePayments.metaStore === slug || menu.store.tracking?.pixel || menu.store.tracking?.gtm) {
       const controls = document.createElement('label');
@@ -179,7 +179,7 @@
       ${multi ? `<fieldset class="group"><legend class="sr-only">Tamanho</legend><div class="group-head" aria-hidden="true"><span>Tamanho</span><span class="badge req">Obrigatório</span></div>${p.variations.map((v, i) => `<label class="opt"><input type="radio" name="var" value="${esc(v.id)}" ${i === 0 ? 'checked' : ''}><span class="n">${esc(v.name)}</span><span class="p">${brl(v.price)}</span></label>`).join('')}</fieldset>` : ''}
       ${p.groups.map((g) => { const single = g.max === 1; const need = g.min >= 1; const rp = g.max > 1; return `<fieldset class="group" data-group="${esc(g.id)}" data-min="${g.min}" data-max="${g.max}"><legend class="sr-only">${esc(g.name)}: ${need ? (g.min === g.max ? `escolha ${g.min}` : `escolha de ${g.min} a ${g.max}`) : `até ${g.max}`}</legend><div class="group-head" aria-hidden="true"><span>${esc(g.name)}</span><span class="badge ${need ? 'req' : ''}">${need ? (g.min === g.max ? `Escolha ${g.min}` : `Escolha de ${g.min} a ${g.max}`) : `Até ${g.max}`}</span>${rp ? `<span class="badge" data-gc="${esc(g.id)}">0/${g.max}</span>` : ''}</div>
         ${g.options.map((o) => rp ? `<div class="opt rep"><span class="n">${esc(o.name)}</span>${o.price ? `<span class="p">+ ${brl(o.price)}</span>` : ''}<span class="stepper" role="group" aria-label="Quantidade de ${esc(o.name)}"><button type="button" data-rm="${esc(o.id)}" aria-label="Menos um ${esc(o.name)}">−</button><output data-q="${esc(o.id)}">0</output><button type="button" data-add="${esc(o.id)}" aria-label="Mais um ${esc(o.name)}">+</button></span></div>` : `<label class="opt"><input type="${single ? 'radio' : 'checkbox'}" name="g-${esc(g.id)}" value="${esc(o.id)}"><span class="n">${esc(o.name)}</span>${o.price ? `<span class="p">+ ${brl(o.price)}</span>` : ''}</label>`).join('')}<p class="err" id="err-${esc(g.id)}" role="alert" style="padding:8px 16px;clear:both"></p></fieldset>`; }).join('')}
-      <label class="field">Alguma observação? (opcional)<textarea id="pnotes" rows="2" maxlength="200" placeholder="Ex.: sem pimenta"></textarea></label></form>`;
+      <label class="field">Alguma observação? (opcional)<textarea id="pnotes" rows="2" maxlength="200" placeholder="Ex.: detalhes do item"></textarea></label></form>`;
     const foot = `<div class="stepper" role="group" aria-label="Quantidade"><button type="button" id="qm" aria-label="Menos um">−</button><output id="qv" aria-live="polite">1</output><button type="button" id="qp" aria-label="Mais um">+</button></div><button type="button" class="btn primary" id="padd"></button>`;
     openSheet(`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">${head}<div class="sheet-body">${body}</div><div class="sheet-foot">${foot}</div></div>`, (root) => {
       let qty = 1; const form = $('#pf', root); const reps = {}; const priceOf = new Map(p.groups.flatMap((g) => g.options).map((o) => [o.id, o.price]));
@@ -251,7 +251,7 @@
       + (signup
         ? '<button type="button" class="btn ghost" data-mode="login">Já tenho conta</button>'
         : '<button type="button" class="btn" data-mode="signup">Primeira vez? Criar conta</button>'
-          + (storePhone ? '<a class="btn ghost" href="https://wa.me/55' + storePhone + '?text=' + encodeURIComponent('Olá! Esqueci a senha do cardápio.') + '" target="_blank" rel="noopener">Esqueci minha senha</a>' : ''))
+          + (storePhone ? '<a class="btn ghost" href="https://wa.me/55' + storePhone + '?text=' + encodeURIComponent('Olá! Esqueci a senha do catálogo.') + '" target="_blank" rel="noopener">Esqueci minha senha</a>' : ''))
       + '</form>';
     openSheet(sheet(signup ? 'Crie sua conta' : 'Entre para fazer seu pedido', form), (root) => {
       const login = $('#customerLogin', root), feedback = $('[role="status"]', login);
@@ -423,7 +423,7 @@
     const map = { store_closed: 'A loja não está aceitando pedidos agora.', rate_limited: 'Você fez vários pedidos há pouco. Aguarde alguns minutos.', busy: 'Muitos pedidos neste momento. Tente de novo em alguns minutos.',
       invalid_district: 'Escolha o bairro da entrega.', invalid_phone: 'Confira o WhatsApp com DDD.', invalid_name: 'Informe seu nome.', invalid_address: 'Informe rua e número.', invalid_change: 'O valor do troco deve cobrir o total.',
       login_required: 'Entre na sua conta para finalizar o pedido.', schedule_required: 'Escolha um horário para a entrega.',
-      payment_unavailable: 'Esta forma de pagamento não está disponível.', schedule_deposit_online_required: 'Pedidos agendados exigem sinal de 50% por Pix Online ou Cartão Online.', invalid_items: 'Seu pedido mudou. Conferimos o cardápio, revise a sacola.', invalid_options: 'Seu pedido mudou. Conferimos o cardápio, revise a sacola.', scheduling_disabled: 'A loja não está aceitando agendamentos.', invalid_schedule: 'Escolha uma data e horário disponíveis.', schedule_minimum: 'O pedido não atingiu o valor mínimo para agendamento.' };
+      payment_unavailable: 'Esta forma de pagamento não está disponível.', schedule_deposit_online_required: 'Pedidos agendados exigem sinal de 50% por Pix Online ou Cartão Online.', invalid_items: 'Seu pedido mudou. Conferimos o catálogo, revise a sacola.', invalid_options: 'Seu pedido mudou. Conferimos o catálogo, revise a sacola.', scheduling_disabled: 'A loja não está aceitando agendamentos.', invalid_schedule: 'Escolha uma data e horário disponíveis.', schedule_minimum: 'O pedido não atingiu o valor mínimo para agendamento.' };
     const k = Object.keys(map).find((x) => m.includes(x)); if (k) return map[k];
     return /fetch|network/i.test(m) ? 'Sem conexão. Confira a internet e tente de novo.' : 'Não foi possível enviar o pedido. Tente de novo ou fale com a loja.';
   }
@@ -435,7 +435,7 @@
     const steps = [['production', 'Pedido recebido e em preparo'], ['waiting', 'Pronto'], ['indelivery', 'Saiu para entrega'], ['done', 'Entregue']];
     async function pull() {
       const { data, error } = await sb.rpc('public_order_status', { p_order: id }); const box = $('#trk'); if (!box) return;
-      if (error || !data) { box.innerHTML = '<p class="big">Pedido não encontrado</p><p class="small">Confira o link ou fale com a loja.</p><a class="btn" href="' + esc(location.pathname) + '">Ver o cardápio</a>'; return clearInterval(trackTimer); }
+      if (error || !data) { box.innerHTML = '<p class="big">Pedido não encontrado</p><p class="small">Confira o link ou fale com a loja.</p><a class="btn" href="' + esc(location.pathname) + '">Ver o catálogo</a>'; return clearInterval(trackTimer); }
       const idx = Math.max(0, steps.findIndex((s) => s[0] === data.kind)); const cancelled = data.canceled || data.kind === 'cancel'; const pickup = data.channel !== 'delivery';
       const paymentLabel = data.payment_status === 'paid' ? 'Pagamento confirmado' : data.payment_status === 'partial' ? `Sinal confirmado · saldo ${brl(data.remaining)}` : data.scheduled_for ? 'Aguardando pagamento do sinal' : 'Pagamento pendente';
       box.innerHTML = `<div class="seal ${cancelled ? 'cancel' : ''}">${ico(cancelled ? 'x' : 'check')}</div><p class="big">Pedido #${esc(data.number)}</p><p class="stat-now">${esc(cancelled ? 'Pedido cancelado' : data.status)}</p><p class="small">${esc(data.store)} · ${brl(data.total)}${cancelled ? '' : ` · previsão ~${esc(data.eta_minutes)} min`}</p><p class="status ${['paid', 'partial'].includes(data.payment_status) ? '' : 'closed'}">${esc(paymentLabel)}</p>
@@ -457,6 +457,6 @@
       if (!menu) { app.innerHTML = '<p class="boot">Loja não encontrada. Confira o link.</p>'; return; }
       cleanCart(); renderPage(); trackMenu('PageView');
       if (params.has('finalizar') && cart.length) openCheckout();
-    } catch (err) { app.innerHTML = `<p class="boot">Não foi possível carregar o cardápio agora. <a href="">Tentar de novo</a></p>`; console.error(err); }
+    } catch (err) { app.innerHTML = `<p class="boot">Não foi possível carregar o catálogo agora. <a href="">Tentar de novo</a></p>`; console.error(err); }
   })();
 })();

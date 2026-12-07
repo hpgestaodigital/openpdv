@@ -1,4 +1,4 @@
--- Cardápio digital: login obrigatório do cliente no checkout, agendamento e Realtime dos pedidos.
+-- Catálogo online: login obrigatório do cliente no checkout, agendamento e Realtime dos pedidos.
 do $$
 declare
   definition text;

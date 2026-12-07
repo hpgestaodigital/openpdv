@@ -43,7 +43,7 @@ module.exports = async (req, res) => {
     if (!response.ok) throw new Error((result && result.message) || 'Falha ao reconciliar o pagamento');
     // Cobrança sem pedido no PDV (teste manual, cobrança avulsa no painel ou pedido apagado): o evento já ficou
     // registrado como 'unmatched'. Responder 503 faria o Asaas repetir para sempre e PAUSAR a fila de webhooks,
-    // travando a confirmação dos pagamentos reais. O cardápio confirma o próprio pedido também pela consulta de status.
+    // travando a confirmação dos pagamentos reais. O catálogo confirma o próprio pedido também pela consulta de status.
     if (!result || result.matched !== true) {
       console.log(JSON.stringify({ asaas_webhook: true, eventId, event, paymentId, status, matched: false }));
       return send(res, 200, { received: true, persisted: true, matched: false });
