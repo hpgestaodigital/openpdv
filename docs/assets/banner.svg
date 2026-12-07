@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="OpenPDV: o PDV de delivery 100% open source">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="0.55" stop-color="#0F2A2E"/>
+      <stop offset="1" stop-color="#0F766E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#5EEAD4" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="440" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="440" rx="24" fill="url(#grid)"/>
+  <rect width="1280" height="440" rx="24" fill="url(#glow)"/>
+
+  <g transform="translate(72 84)">
+    <rect width="88" height="88" rx="20" fill="#14B8A6"/>
+    <path d="M20 37h48l-4 28a6 6 0 0 1-6 5H30a6 6 0 0 1-6-5z" fill="#F0FDFA"/>
+    <path d="M30 37c0-10 6-17 14-17s14 7 14 17" fill="none" stroke="#0B1220" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="44" cy="53" r="6" fill="#14B8A6"/>
+  </g>
+  <text x="184" y="148" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#FFFFFF" letter-spacing="-2">Open<tspan fill="#5EEAD4">PDV</tspan></text>
+
+  <text x="72" y="236" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#FFFFFF">O PDV de delivery 100% open source.</text>
+  <text x="72" y="284" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="26" fill="#CCFBF1">Instale, coloque a sua marca e venda como seu. Sem mensalidade, sem amarras.</text>
+
+  <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="19" font-weight="600">
+    <g transform="translate(72 330)"><rect width="190" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.1" stroke="#5EEAD4" stroke-opacity="0.5"/><text x="95" y="28" text-anchor="middle" fill="#FFFFFF">Licença MIT</text></g>
+    <g transform="translate(276 330)"><rect width="200" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.1" stroke="#5EEAD4" stroke-opacity="0.5"/><text x="100" y="28" text-anchor="middle" fill="#FFFFFF">White label</text></g>
+    <g transform="translate(490 330)"><rect width="220" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.1" stroke="#5EEAD4" stroke-opacity="0.5"/><text x="110" y="28" text-anchor="middle" fill="#FFFFFF">Multi-loja</text></g>
+    <g transform="translate(724 330)"><rect width="250" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.1" stroke="#5EEAD4" stroke-opacity="0.5"/><text x="125" y="28" text-anchor="middle" fill="#FFFFFF">Catálogo online</text></g>
+    <g transform="translate(988 330)"><rect width="220" height="44" rx="22" fill="#14B8A6"/><text x="110" y="28" text-anchor="middle" fill="#0B1220">Sem build</text></g>
+  </g>
+</svg>

@@ -73,7 +73,7 @@ Há três jeitos de ligar o WhatsApp da loja:
 
 ### Possível: provedores (BSPs) e plataformas de atendimento
 
-Empresas parceiras da Meta (por exemplo Twilio, 360dialog, Gupshup, Zenvia, Blip, Take) ou plataformas de atendimento/CRM que a loja já usa costumam oferecer **API própria + webhooks**. Integração:
+Empresas parceiras da Meta (por exemplo Twilio, 360dialog, Gupshup, Zenvia, Blip) ou plataformas de atendimento/CRM que a loja já usa costumam oferecer **API própria + webhooks**. Integração:
 
 - **Enviar** do PDV para a plataforma: mesmo ponto de troca do item anterior (`lib/waha/send.js`), chamando a API do provedor.
 - **Receber** da plataforma (ex.: o cliente responde ou faz o pedido pelo chatbot deles): crie uma rota `api/integrations/<provedor>/webhook.js` que valida a assinatura e grava o pedido, como a 99Food já faz em `api/integrations/food99/[action].js`.

@@ -1,26 +1,128 @@
-# OpenPDV
+<div align="center">
 
-PDV web para qualquer tipo de loja com delivery ou retirada (comércio, farmácia, pet shop, floricultura, alimentação e outros), em JavaScript puro (sem build, sem dependências npm), com banco no [Supabase](https://supabase.com).
+<img src="docs/assets/banner.svg" alt="OpenPDV: o PDV de delivery 100% open source" width="100%">
 
-- **Pedidos em kanban** com etapas configuráveis, alerta sonoro, tempo limite e arrastar e soltar.
-- **Novo pedido**: busca de cliente, delivery/balcão/mesa/ficha, taxa por bairro, agendamento, variações e complementos, vários pagamentos, troco e fiado.
-- **Catálogo online público** (`/c/<slug-da-loja>`) com login do cliente, agendamento e pagamento online opcional.
-- **Caixa**: abertura, sangria, reforço, fechamento (às cegas opcional) e relatório de vendas.
-- **Despacho e motoboys**: mapa, rotas, acerto do dia (diária ou por turno) e **app do entregador** (PWA).
-- **Impressão** de comandas de 42 colunas com editor de modelos e agente local ESC/POS.
-- **Multi-loja**, LGPD (exportar/anonimizar cliente, retenção de dados).
-- **Integrações opcionais**, todas desligadas por padrão: iFood, 99Food, WhatsApp (WAHA), Asaas (Pix/cartão), Google Maps, Meta Pixel/API de Conversões e Google Tag Manager.
+### Pedidos, catálogo online, caixa, entregadores e integrações em um só sistema.<br>Seu, de verdade. Para sempre.
 
-Licença: [MIT](LICENSE). Componentes de terceiros: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-14B8A6?style=for-the-badge)](LICENSE)
+[![Node 22.9+](https://img.shields.io/badge/node-22.9%2B-0F766E?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
+[![Supabase](https://img.shields.io/badge/banco-Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+[![Sem build](https://img.shields.io/badge/JavaScript-puro%2C%20sem%20build-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#1-rodar-em-1-minuto-modo-local-sem-banco)
+[![PRs bem-vindos](https://img.shields.io/badge/PRs-bem--vindos-8B5CF6?style=for-the-badge)](#-contribua)
+
+[**Rodar em 1 minuto**](#1-rodar-em-1-minuto-modo-local-sem-banco) · [**Ganhar dinheiro com ele**](#-ganhe-dinheiro-com-o-openpdv) · [**Integrações**](docs/INTEGRACOES.md) · [**Apoiar o projeto**](#-apoie-o-projeto)
+
+</div>
 
 ---
+
+## ⚡ O que é
+
+O **OpenPDV** é um sistema de ponto de venda e gestão de pedidos para **qualquer negócio que vende com entrega ou retirada**: farmácia, pet shop, floricultura, mercadinho, loja de roupas, distribuidora, papelaria, alimentação e muito mais.
+
+É aberto para que **qualquer pessoa possa instalar, colocar a própria marca, usar e até vender como serviço**, sem pagar licença para ninguém.
+
+> **A ideia é simples:** o software que movimenta o pequeno comércio não precisa ser um aluguel eterno. Com o código aberto, a loja é dona do sistema e dos dados, e quem implanta é dono do próprio negócio.
+
+## 🆚 Por que OpenPDV
+
+| | PDV de mensalidade típico | **OpenPDV** |
+|---|---|---|
+| Custo de licença | Mensalidade por loja, para sempre | **R$ 0**. Licença MIT |
+| Sua marca | Marca do fornecedor | **100% white label**: nome, logo, cores e domínio seus |
+| Seus dados | No servidor do fornecedor | **No seu banco Supabase**, exporte quando quiser |
+| Taxa sobre vendas do catálogo | Comum em vários fornecedores | **Nenhuma**. Você escolhe o meio de pagamento |
+| Personalização | Só o que o fornecedor deixar | **Código aberto**: mude o que quiser |
+| Revender ou oferecer como serviço | Proibido | **Permitido** (veja abaixo) |
+
+## 📸 Telas
+
+<table>
+  <tr>
+    <td colspan="2"><img src="docs/assets/tela-pedidos.png" alt="Kanban de pedidos do dia com etapas, tempos e entregadores"><br><sub><b>Pedidos em kanban</b>: etapas configuráveis, alerta de atraso, entregador e pagamento em cada card.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/tela-novo.png" alt="Tela de novo pedido"><br><sub><b>Novo pedido</b>: delivery, balcão, ficha, catálogo online e marketplaces.</sub></td>
+    <td width="50%"><img src="docs/assets/tela-relatorios.png" alt="Relatório de vendas por período"><br><sub><b>Vendas por período</b>: faturamento, ticket médio, canal, pagamento e itens.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/tela-catalogo.png" alt="Cadastro do catálogo"><br><sub><b>Catálogo</b>: variações, complementos e disponibilidade por canal.</sub></td>
+    <td width="50%"><img src="docs/assets/tela-impressoes.png" alt="Editor de comandas"><br><sub><b>Comandas</b>: editor de modelos e impressão automática ESC/POS.</sub></td>
+  </tr>
+</table>
+
+## 🧰 Tudo o que vem na caixa
+
+- 🗂️ **Pedidos em kanban** com etapas configuráveis, alerta sonoro, tempo limite e arrastar e soltar.
+- 🛒 **Novo pedido**: busca de cliente, delivery/balcão/mesa/ficha, taxa por bairro, agendamento, variações e complementos, vários pagamentos, troco e fiado.
+- 🌐 **Catálogo online público** (`/c/<slug-da-loja>`) com login do cliente, acompanhamento do pedido, agendamento e pagamento online opcional.
+- 💵 **Caixa**: abertura, sangria, reforço, fechamento (às cegas opcional) e relatório de vendas.
+- 🛵 **Despacho e entregadores**: mapa, rotas, acerto do dia e **app do entregador** (PWA, instala no celular).
+- 🖨️ **Impressão** de comandas de 42 colunas com editor de modelos e agente local ESC/POS.
+- 🏬 **Multi-loja** e **LGPD** (exportar/anonimizar cliente, retenção de dados).
+- 🔌 **Integrações opcionais**, todas desligadas por padrão e com a conta de quem instala: iFood, 99Food, WhatsApp (WAHA), Asaas (Pix/cartão), Google Maps, Meta Pixel/API de Conversões e Google Tag Manager. Quer outro banco, a API oficial do WhatsApp ou importar o catálogo do sistema atual? Veja o [guia de integrações](docs/INTEGRACOES.md).
+- 🪶 **Leve e simples de manter**: JavaScript puro, sem build e sem dependências npm no navegador.
+
+## 💰 Ganhe dinheiro com o OpenPDV
+
+A licença **MIT** permite usar, copiar, modificar, **vender** e oferecer o OpenPDV como serviço, inclusive com a sua marca. A única exigência é manter o aviso de copyright e a licença junto do código. Ou seja: **você pode montar um negócio em cima dele.**
+
+**Modelos que funcionam:**
+
+| Modelo | Como funciona |
+|---|---|
+| 🏪 **PDV como serviço (SaaS) com a sua marca** | Hospede uma instalação por cliente (ou várias lojas no mesmo banco, com o multi-loja) e cobre uma mensalidade. Seu nome, seu domínio, seu preço. |
+| 🛠️ **Implantação** | Cobre para instalar, configurar a marca, cadastrar o catálogo, ligar as integrações e treinar a equipe da loja. |
+| 🤝 **Suporte e manutenção** | Plano mensal de suporte, atualizações, backup e acompanhamento. |
+| 🔌 **Integrações sob medida** | Conecte o banco, o gateway, a plataforma de WhatsApp, o emissor de nota ou o ERP que o cliente já usa (o [guia](docs/INTEGRACOES.md) mostra o caminho). |
+| 🎨 **Personalização** | Telas, relatórios e fluxos específicos de um segmento (farmácia, pet, moda, distribuidora…). |
+| 🖨️ **Pacote completo** | Venda junto impressora térmica, computador ou tablet e a implantação, com o software sem custo de licença. |
+
+**Comece em 5 passos:**
+
+1. Rode localmente e conheça o sistema ([seção 1](#1-rodar-em-1-minuto-modo-local-sem-banco)).
+2. Coloque a sua marca no [`config.js`](#2-sua-marca-configjs).
+3. Crie o banco no Supabase ([seção 3](#3-banco-de-dados-supabase)); o plano gratuito serve para começar.
+4. Publique com Docker ou Vercel no seu domínio ([seção 4](#4-publicar)).
+5. Ligue as integrações que o cliente precisa, cada uma com a conta dele ([seção 5](#5-integrações)).
+
+> ⚠️ **Responsabilidade de quem oferece o serviço:** o software é fornecido "no estado em que se encontra", sem garantia (veja a [licença](LICENSE)). Quem vende ou hospeda para terceiros responde pelo suporte, pela disponibilidade, pelos backups e pela proteção dos dados dos clientes (LGPD). Pagamentos, marketplaces e WhatsApp seguem as regras e taxas de cada fornecedor.
+
+## 💚 Apoie o projeto
+
+O OpenPDV é gratuito e vai continuar sendo. Se ele economizou a sua mensalidade, virou parte do seu negócio ou você só quer ver o projeto crescer, **considere fazer uma doação**. Cada contribuição ajuda a manter o código, criar novas integrações e responder a comunidade.
+
+<div align="center">
+
+[![Doe via Pix ou cartão](https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F%20Doe%20via%20Pix%20ou%20cart%C3%A3o-Asaas-14B8A6?style=for-the-badge)](LINK_DOACAO_ASAAS)
+
+</div>
+
+Outras formas de ajudar: deixe uma ⭐ no repositório, compartilhe com quem tem uma loja, relate problemas e mande melhorias.
+
+## 🙌 Contribua
+
+Pull requests são bem-vindos! Boas primeiras contribuições:
+
+- **Importador de planilha** para o catálogo ([detalhes](docs/INTEGRACOES.md#5-importar-o-catálogo-do-pdv-ou-sistema-atual)).
+- **Novos meios de pagamento**: Mercado Pago, PagBank, API Pix dos bancos.
+- **API oficial do WhatsApp** como alternativa ao WAHA.
+- Emissão de **NFC-e** por API de um emissor.
+
+Antes de abrir o PR, rode `npm test`. Integrações novas seguem o padrão do projeto: desligadas sem credenciais, chaves só no servidor e webhooks sempre validados.
+
+Licença: [MIT](LICENSE) © 2026 HP Gestão Digital. Componentes de terceiros: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+---
+
+# 📘 Guia de instalação
 
 ## 1. Rodar em 1 minuto (modo local, sem banco)
 
 Requer Node.js 22.9 ou mais novo.
 
 ```bash
-git clone https://github.com/<sua-conta>/openpdv.git
+git clone https://github.com/hpgestaodigital/openpdv.git
 cd openpdv
 npm run dev
 ```
