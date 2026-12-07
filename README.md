@@ -51,13 +51,28 @@ O **OpenPDV** é um sistema de ponto de venda e gestão de pedidos para **qualqu
   </tr>
 </table>
 
+### 🛵 Entregadores: app no celular, GPS e cadastro
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="docs/assets/tela-entregador-login.png" alt="Login do app do entregador" width="240"><br><sub><b>Login pelo celular</b>, com a senha criada pela loja.</sub></td>
+    <td width="25%" align="center"><img src="docs/assets/tela-entregador-entregas.png" alt="Entregas no app do entregador" width="240"><br><sub><b>Minhas entregas</b>: rota no Maps, ligar, WhatsApp, valor a cobrar e "marcar como entregue".</sub></td>
+    <td width="50%"><img src="docs/assets/tela-entregador-gps.png" alt="Acompanhamento do trajeto do entregador"><br><sub><b>Rastreio por GPS</b>: com a localização ligada, a posição é enviada a cada minuto e a loja acompanha o trajeto.</sub></td>
+  </tr>
+  <tr>
+    <td colspan="3"><img src="docs/assets/tela-entregadores-cadastro.png" alt="Cadastro e equipe de entregadores"><br><sub><b>Cadastro da equipe</b>: veículo, placa, diária ou turno, entregador padrão, último GPS (abre no mapa) e criação do acesso ao app.</sub></td>
+  </tr>
+</table>
+
+<sub>O app do entregador é um PWA: instala na tela inicial do celular, sem loja de aplicativos. Telas com dados fictícios.</sub>
+
 ## 🧰 Tudo o que vem na caixa
 
 - 🗂️ **Pedidos em kanban** com etapas configuráveis, alerta sonoro, tempo limite e arrastar e soltar.
 - 🛒 **Novo pedido**: busca de cliente, delivery/balcão/mesa/ficha, taxa por bairro, agendamento, variações e complementos, vários pagamentos, troco e fiado.
 - 🌐 **Catálogo online público** (`/c/<slug-da-loja>`) com login do cliente, acompanhamento do pedido, agendamento e pagamento online opcional.
 - 💵 **Caixa**: abertura, sangria, reforço, fechamento (às cegas opcional) e relatório de vendas.
-- 🛵 **Despacho e entregadores**: mapa, rotas, acerto do dia e **app do entregador** (PWA, instala no celular).
+- 🛵 **Despacho e entregadores**: cadastro da equipe (veículo, placa, diária ou turno), mapa e rotas, **rastreio por GPS**, acerto do dia e **app do entregador** (PWA, instala no celular) com rota no Maps, ligação, WhatsApp e confirmação de entrega.
 - 🖨️ **Impressão** de comandas de 42 colunas com editor de modelos e agente local ESC/POS.
 - 🏬 **Multi-loja** e **LGPD** (exportar/anonimizar cliente, retenção de dados).
 - 🔌 **Integrações opcionais**, todas desligadas por padrão e com a conta de quem instala: iFood, 99Food, WhatsApp (WAHA), Asaas (Pix/cartão), Google Maps, Meta Pixel/API de Conversões e Google Tag Manager. Quer outro banco, a API oficial do WhatsApp ou importar o catálogo do sistema atual? Veja o [guia de integrações](docs/INTEGRACOES.md).
