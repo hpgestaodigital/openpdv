@@ -88,6 +88,8 @@ No endereço publicado o cadastro de novas contas fica fechado (`ALLOW_SIGNUP=fa
 
 ## 5. Integrações
 
+Quer conectar outro banco ou gateway (Mercado Pago, Itaú, PagBank…), a API oficial do WhatsApp, outro marketplace ou importar o catálogo do seu sistema atual? Veja [docs/INTEGRACOES.md](docs/INTEGRACOES.md): o que já está pronto, o que é possível e como fazer.
+
 Cada integração usa **a sua própria conta** e fica desligada até você preencher as variáveis dela no `.env` e ativá-la em **Integrações** no PDV. As rotas administrativas só atendem o dono da loja cujo slug está em `INTEGRATION_STORE_SLUG`.
 
 ### Google Maps (despacho e rotas)
