@@ -63,6 +63,8 @@ Valores do `config.js` são públicos (vão para o navegador). **Segredos ficam 
 
 Os dados de cada loja ficam isolados por regras de segurança por linha (RLS): cada usuário só vê as lojas de que é dono.
 
+Horário de funcionamento, agendamento e numeração diária usam o fuso `America/Sao_Paulo` (definido nas funções do banco em `supabase/migrations`).
+
 ## 4. Publicar
 
 O build gera `publish/out` com o cardápio na raiz e o PDV em `/pdv/`.
