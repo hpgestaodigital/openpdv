@@ -62,6 +62,9 @@ O **OpenPDV** é um sistema de ponto de venda e gestão de pedidos para **qualqu
   <tr>
     <td colspan="3"><img src="docs/assets/tela-entregadores-cadastro.png" alt="Cadastro e equipe de entregadores"><br><sub><b>Cadastro da equipe</b>: veículo, placa, diária ou turno, entregador padrão, último GPS (abre no mapa) e criação do acesso ao app.</sub></td>
   </tr>
+  <tr>
+    <td colspan="3"><img src="docs/assets/tela-despacho-mapa.png" alt="Mapa do despacho com pedidos e rota"><br><sub><b>Mapa do despacho</b>: pedidos pendentes coloridos por etapa, a loja e as rotas montadas com a ordem das paradas. Sem chave do Google, usa OpenStreetMap; clique no pino para selecionar o pedido.</sub></td>
+  </tr>
 </table>
 
 <sub>O app do entregador é um PWA: instala na tela inicial do celular, sem loja de aplicativos. Telas com dados fictícios.</sub>
@@ -167,7 +170,8 @@ Tudo o que identifica a loja fica em **[`config.js`](config.js)**:
 | `store.*` | endereço, bairro, cidade, CNPJ e telefone de exemplo, frete padrão de bairro novo e diária padrão do entregador (centavos) |
 | `url`, `key` | conexão com o Supabase (seção 3) |
 | `mapCity`, `storeAddress`, `googleMapsKey` | mapa do despacho |
-| `mapTiles`, `mapAttribution` | mapa do trajeto do entregador (padrão: OpenStreetMap, sem chave; `''` desliga). Para muitas lojas, use um provedor de mapas próprio: a política do OpenStreetMap não permite uso pesado dos servidores dele |
+| `mapTiles`, `mapAttribution` | mapa do trajeto do entregador e do despacho (padrão: OpenStreetMap, sem chave; `''` desliga). Para muitas lojas, use um provedor de mapas próprio: a política do OpenStreetMap não permite uso pesado dos servidores dele |
+| `storeLatLng` | posição da loja no mapa do despacho sem Google, ex.: `{ lat: -22.97, lng: -43.18 }` (com chave do Google, a loja vem de `storeAddress`) |
 | `publicMenuUrl`, `defaultMenuSlug` | endereço público do catálogo |
 | `authEmailDomain` | domínio dos e-mails técnicos de clientes e entregadores |
 | `seedUrl` | catálogo importado ao cadastrar a loja (padrão: [`seed/demo-catalog.json`](seed/demo-catalog.json), fictício) |
