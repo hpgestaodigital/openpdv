@@ -10,7 +10,7 @@
 [![Sem build](https://img.shields.io/badge/JavaScript-puro%2C%20sem%20build-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#1-rodar-em-1-minuto-modo-local-sem-banco)
 [![PRs bem-vindos](https://img.shields.io/badge/PRs-bem--vindos-8B5CF6?style=for-the-badge)](#-contribua)
 
-[**Rodar em 1 minuto**](#1-rodar-em-1-minuto-modo-local-sem-banco) · [**Ganhar dinheiro com ele**](#-ganhe-dinheiro-com-o-openpdv) · [**Integrações**](docs/INTEGRACOES.md) · [**Apoiar o projeto**](#-apoie-o-projeto)
+[**Rodar em 1 minuto**](#1-rodar-em-1-minuto-modo-local-sem-banco) · [**Ganhar dinheiro com ele**](#-ganhe-dinheiro-com-o-openpdv) · [**Integrações**](docs/INTEGRACOES.md) · [**Apoiar o projeto (Pix)**](#-apoie-o-projeto)
 
 </div>
 
@@ -94,7 +94,15 @@ O OpenPDV é gratuito e vai continuar sendo. Se ele economizou a sua mensalidade
 
 <div align="center">
 
-[![Doe via Pix ou cartão](https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F%20Doe%20via%20Pix%20ou%20cart%C3%A3o-Asaas-14B8A6?style=for-the-badge)](LINK_DOACAO_ASAAS)
+![Doe via Pix](https://img.shields.io/badge/%F0%9F%92%9A%20Doe%20via-Pix-14B8A6?style=for-the-badge)
+
+**Chave Pix (aleatória):**
+
+```
+439ff3d4-7242-46b5-b0a7-571e56d5d400
+```
+
+<sub>Abra o app do seu banco, escolha <b>Pix → Pagar com chave</b>, cole a chave acima e doe o valor que quiser. Obrigado!</sub>
 
 </div>
 
