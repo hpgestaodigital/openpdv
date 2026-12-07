@@ -30,11 +30,14 @@
   };
   const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
-  if (!CFG.url || !CFG.key) { app.innerHTML = '<p class="boot">Catálogo ainda não configurado: preencha url e key do Supabase em config.js.</p>'; return; }
-  const sb = window.supabase.createClient(CFG.url, CFG.key, { db: { schema: 'openpdv' }, auth: { storageKey: 'openpdv-menu-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  // Sem Supabase em config.js: modo demonstração, com a loja local do PDV deste navegador (catalogo-demo.js).
+  const DEMO = !CFG.url || !CFG.key;
+  if (DEMO && !window.OpenPDVCatalogDemo) { app.innerHTML = '<p class="boot">Catálogo ainda não configurado: preencha url e key do Supabase em config.js.</p>'; return; }
+  const sb = DEMO ? window.OpenPDVCatalogDemo.client() : window.supabase.createClient(CFG.url, CFG.key, { db: { schema: 'openpdv' }, auth: { storageKey: 'openpdv-menu-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   const params = new URLSearchParams(location.search);
   const slug = ((location.pathname.match(/^\/c\/([^/]+)/) || [])[1] || params.get('loja') || CFG.defaultMenuSlug || 'minha-loja').toLowerCase();
   const KEY = 'openpdv.catalogo.' + slug;
+  const DEMO_PDV = document.querySelector('meta[name="openpdv-pdv"]')?.content || '/';   // onde o PDV abre: '/' no npm run dev, '/pdv/' no site publicado
   let menu = null, cart = [], customer = {}, lastOrder = null, trackTimer = null, lastFocus = null, onlinePayments = { asaas: false };
   const META_CONSENT = KEY + '.meta';
   let activeTracking = null;
@@ -139,6 +142,7 @@
         <span class="fact">${ico('bike')}${s.scheduling?.enabled ? 'Entrega agendada' : `Entrega ~${s.delivery_minutes} min`}</span><span class="fact">${ico('store')}Retirada ~${s.pickup_minutes} min</span>
         ${s.phone ? `<a class="wa" href="https://wa.me/55${digits(s.phone)}" rel="noopener">${ico('phone')}${esc(s.phone)}</a>` : ''}</div>
       ${s.open ? '<p class="banner">' + ico('bag') + (onlinePayments.asaas ? 'Peça por aqui e pague online com Pix ou cartão, ou na entrega.' : 'Peça por aqui para entrega ou retirada e pague na entrega.') + '</p>' : s.scheduling?.enabled ? '<p class="banner">' + ico('clock') + 'Estamos fechados agora, mas você pode deixar seu pedido agendado.</p>' : '<p class="banner alert" role="alert">Estamos fechados agora. Veja o catálogo à vontade; o pedido só pode ser enviado quando a loja abrir.</p>'}
+      ${DEMO ? `<p class="banner soft demo-note"><b>Modo demonstração.</b> Os pedidos vão para o PDV aberto neste navegador (<a href="${esc(DEMO_PDV)}" target="_blank" rel="noopener">abrir o PDV</a>). Para receber pedidos de verdade, ligue o Supabase em config.js.</p>` : ''}
       ${recent ? `<p class="banner soft">Seu último pedido foi o <b>#${esc(lastOrder.number)}</b>. <a href="?pedido=${esc(lastOrder.id)}">Acompanhar pedido</a></p>` : ''}</div></header>
       <nav class="cats" aria-label="Categorias"><div class="wrap">${sections.map((c) => `<a href="#cat-${esc(c.id)}" data-cat="${esc(c.id)}">${esc(c.name)}</a>`).join('')}</div></nav>
       <main id="menu" class="wrap">${sections.map((c) => `<section class="section" id="cat-${esc(c.id)}" aria-labelledby="h-${esc(c.id)}"><h2 id="h-${esc(c.id)}">${esc(c.name)}</h2><div class="products">${c.items.map(card).join('')}</div></section>`).join('') || '<p class="empty">O catálogo está sendo atualizado. Volte em instantes.</p>'}
@@ -296,7 +300,7 @@
     const paymentOptions = [...manualPayments, ...(onlinePayments.asaas ? [{ key: 'asaas_pix', label: 'Pix online' }, { key: 'asaas_credit', label: 'Cartão online' }] : [])];
     const fmt = (v) => { const d = digits(v).slice(0, 11); return d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d; };
     const body = `<form id="cf" novalidate autocomplete="on" style="display:flex;flex-direction:column;gap:24px">
-      <p class="small">Conta conectada. <button type="button" class="btn ghost" id="switchCustomer">Trocar conta</button></p>
+      ${DEMO ? '<p class="small">Modo demonstração: sem cadastro nem senha. O pedido aparece no quadro do PDV deste navegador.</p>' : '<p class="small">Conta conectada. <button type="button" class="btn ghost" id="switchCustomer">Trocar conta</button></p>'}
       <section class="step"><h3><span class="n">1</span>Como você quer receber?</h3><div class="seg" role="group" aria-label="Como você quer receber"><button type="button" data-ch="delivery" aria-pressed="true">${ico('bike')}Entrega</button><button type="button" data-ch="pickup" aria-pressed="false">${ico('store')}Retirada</button></div></section>
       ${s.scheduling?.enabled ? `<section class="step"><h3><span class="n">2</span>Quando?</h3><div class="seg" role="group" aria-label="Quando receber"><button type="button" data-when="now" aria-pressed="${s.open ? 'true' : 'false'}" ${s.open ? '' : 'disabled'}>${ico('bag')}Agora</button><button type="button" data-when="scheduled" aria-pressed="${s.open ? 'false' : 'true'}">${ico('clock')}Agendar</button></div><div class="row" id="scheduleBox" ${s.open ? 'hidden' : ''}><label class="field">Data<input type="date" id="scheduleDate"></label><label class="field">Horário<select id="scheduleTime"></select><p class="err" id="e-schedule" role="alert"></p></label></div>${s.scheduling.minimum ? `<p class="small">Pedido mínimo em produtos: <b>${brl(s.scheduling.minimum)}</b> + frete.</p>` : ''}</section>` : ''}
       <section class="step"><h3><span class="n">2</span>Seus dados</h3><div class="row"><label class="field">Nome<input id="cName" autocomplete="name" maxlength="80" value="${esc(c.name || '')}" aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></label>
@@ -319,7 +323,7 @@
     const foot = '<button type="button" class="btn ghost" id="backBag">Voltar</button><button type="button" class="btn primary" id="sendOrder"></button>';
     openSheet(sheet('Finalizar pedido', body, foot), (root) => {
       let channel = 'delivery', when = s.scheduling?.enabled ? 'scheduled' : 'now'; const $f = (id) => $(id, root);
-      $('#switchCustomer', root).onclick = async () => {
+      if ($('#switchCustomer', root)) $('#switchCustomer', root).onclick = async () => {
         const { error } = await sb.auth.signOut({ scope: 'local' });
         if (error) return toast('Não foi possível trocar de conta.', true);
         customer = {}; persist(); openSignIn();

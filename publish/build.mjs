@@ -41,9 +41,12 @@ const allowSignup = String(env.ALLOW_SIGNUP || 'false').toLowerCase() === 'true'
 let html = read('catalogo.html');
 html = html.replace('<script src="/vendor/supabase.js"></script>', CDN_TAG);
 if (html.includes('/vendor/')) throw new Error('sobrou referência local ao vendor no catálogo');
+html = html.replace('<meta name="openpdv-pdv" content="/">', '<meta name="openpdv-pdv" content="/pdv/">');   // no site publicado o PDV fica em /pdv/
 write('catalogo.html', html);
 write('catalogo.css', read('catalogo.css'));
 write('catalogo.js', read('catalogo.js'));
+write('demo-store.js', read('demo-store.js'));          // modo demonstração (sem Supabase)
+write('catalogo-demo.js', read('catalogo-demo.js'));
 write('config.js', config({}));
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
 
@@ -52,7 +55,7 @@ let pdv = read('index.html');
 if (!pdv.includes('<script src="vendor/supabase.js"></script>')) throw new Error('index.html mudou: script do Supabase não encontrado');
 pdv = pdv.replace('<script src="vendor/supabase.js"></script>', CDN_TAG);
 write('pdv/index.html', pdv);
-for (const f of ['app.js', 'dispatch.js', 'features.js', 'cloud.js', 'cloud-map.js', 'print-layout.js', 'styles.css']) write('pdv/' + f, read(f));
+for (const f of ['demo-store.js', 'app.js', 'dispatch.js', 'features.js', 'whatsapp.js', 'cloud.js', 'cloud-map.js', 'print-layout.js', 'styles.css']) write('pdv/' + f, read(f));
 write('pdv/config.js', config({ signup: allowSignup }));
 console.log('PDV:', env.SUPABASE_URL ? 'Supabase definido' : 'sem SUPABASE_URL (modo local)', '| mapa:', env.GOOGLE_MAPS_KEY ? 'chave definida' : 'sem chave', '| cadastro:', allowSignup ? 'aberto' : 'fechado');
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'pdv', 'assets'), { recursive: true });

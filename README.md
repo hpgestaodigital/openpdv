@@ -69,6 +69,22 @@ O **OpenPDV** é um sistema de ponto de venda e gestão de pedidos para **qualqu
 
 <sub>O app do entregador é um PWA: instala na tela inicial do celular, sem loja de aplicativos. Telas com dados fictícios.</sub>
 
+### 🌐 Site do cliente: o catálogo online
+
+O cliente pede pelo celular, sem baixar nada, num link só da loja (`sualoja.com.br/c/<endereço-da-loja>`). O pedido cai na hora no quadro de pedidos do PDV, com o selo **Site**, e o cliente acompanha cada etapa pelo mesmo link.
+
+<table>
+  <tr>
+    <td width="20%" align="center"><img src="docs/assets/tela-site-cardapio.png" alt="Página inicial do catálogo online" width="200"><br><sub><b>Cardápio</b>: capa e logo da loja, aberto/fechado, tempos de entrega e retirada e categorias.</sub></td>
+    <td width="20%" align="center"><img src="docs/assets/tela-site-produto.png" alt="Escolha do produto com adicionais" width="200"><br><sub><b>Produto</b>: tamanhos, complementos com mínimo e máximo, quantidade e observação.</sub></td>
+    <td width="20%" align="center"><img src="docs/assets/tela-site-sacola.png" alt="Sacola do cliente" width="200"><br><sub><b>Sacola</b>: ajusta quantidades e remove itens antes de finalizar.</sub></td>
+    <td width="20%" align="center"><img src="docs/assets/tela-site-checkout.png" alt="Finalização do pedido" width="200"><br><sub><b>Finalizar</b>: entrega ou retirada, endereço, taxa por bairro, pagamento e troco.</sub></td>
+    <td width="20%" align="center"><img src="docs/assets/tela-site-acompanhar.png" alt="Acompanhamento do pedido" width="200"><br><sub><b>Acompanhar</b>: a etapa muda sozinha conforme a loja move o card no PDV.</sub></td>
+  </tr>
+</table>
+
+<sub>Com o Supabase ligado, o cliente entra com celular e senha, pode agendar e pagar online (Pix ou cartão pelo Asaas). Sem Supabase, o catálogo abre em <b>modo demonstração</b> (veja a <a href="#1-rodar-em-1-minuto-modo-local-sem-banco">seção 1</a>).</sub>
+
 ## 🧰 Tudo o que vem na caixa
 
 - 🗂️ **Pedidos em kanban** com etapas configuráveis, alerta sonoro, tempo limite e arrastar e soltar.
@@ -78,6 +94,7 @@ O **OpenPDV** é um sistema de ponto de venda e gestão de pedidos para **qualqu
 - 🛵 **Despacho e entregadores**: cadastro da equipe (veículo, placa, diária ou turno), mapa e rotas, **rastreio por GPS**, acerto do dia e **app do entregador** (PWA, instala no celular) com rota no Maps, ligação, WhatsApp e confirmação de entrega.
 - 🖨️ **Impressão** de comandas de 42 colunas com editor de modelos e agente local ESC/POS.
 - 🏬 **Multi-loja** e **LGPD** (exportar/anonimizar cliente, retenção de dados).
+- 💬 **WhatsApp no PDV**: as conversas dos clientes chegam no sistema e o atendente responde por ali, com respostas rápidas e contador de não lidas.
 - 🔌 **Integrações opcionais**, todas desligadas por padrão e com a conta de quem instala: iFood, 99Food, WhatsApp (WAHA), Asaas (Pix/cartão), Google Maps, Meta Pixel/API de Conversões e Google Tag Manager. Quer outro banco, a API oficial do WhatsApp ou importar o catálogo do sistema atual? Veja o [guia de integrações](docs/INTEGRACOES.md).
 - 🪶 **Leve e simples de manter**: JavaScript puro, sem build e sem dependências npm no navegador.
 
@@ -153,7 +170,9 @@ cd openpdv
 npm run dev
 ```
 
-Abra http://localhost:5173. Com `url` e `key` vazios em `config.js`, o PDV abre em **modo local**: sem login, com a loja fictícia de exemplo e os dados guardados só no navegador. Serve para conhecer o sistema. O catálogo público e o app do entregador precisam do Supabase.
+Abra http://localhost:5173. Com `url` e `key` vazios em `config.js`, o PDV abre em **modo local**: sem login, com a loja fictícia de exemplo e os dados guardados só no navegador. Serve para conhecer o sistema.
+
+Para ver o **site do cliente**, abra http://localhost:5173/c/minha-loja no mesmo navegador (ou em **Catálogo online → Abrir catálogo real**, no PDV). Ele mostra os produtos cadastrados no PDV local; faça um pedido e ele aparece no quadro de pedidos na hora. Mova o card no PDV e a tela "Acompanhar meu pedido" do cliente acompanha. Nesse **modo demonstração** não há conta de cliente nem pagamento online, e tudo fica só neste navegador. Para receber pedidos de verdade (de outros aparelhos), configure o Supabase ([seção 3](#3-banco-de-dados-supabase)). O app do entregador precisa do Supabase.
 
 Testes: `npm test`.
 
@@ -256,14 +275,21 @@ Pedidos agendados no catálogo pedem um sinal online de 50%; o restante fica com
 
 ### WhatsApp (WAHA)
 
-As mensagens de andamento do pedido saem por um servidor [WAHA](https://waha.devlike.pro) seu (API HTTP para o WhatsApp, autohospedada).
+O WhatsApp da loja funciona por um servidor [WAHA](https://waha.devlike.pro) seu (API HTTP para o WhatsApp, autohospedada) e faz duas coisas:
+
+- **Conversas (menu WhatsApp):** as mensagens dos clientes chegam no PDV e o operador **responde por ali mesmo**, com respostas rápidas (saudação, status do último pedido do cliente, link do catálogo, Pix, despedida). Contador de não lidas no menu, arquivar e reabrir, e o que a loja responder pelo celular também aparece na conversa.
+- **Avisos de andamento:** mensagens automáticas por etapa do pedido (em preparo, saiu para entrega…).
+
+<img src="docs/assets/tela-whatsapp.png" alt="Conversas do WhatsApp no PDV com resposta pelo próprio sistema">
 
 1. Suba o WAHA (ex.: `docker run -d -p 3001:3000 -e WAHA_API_KEY=<chave> devlikeapro/waha`) em um endereço HTTPS ou na mesma rede privada do servidor do PDV.
-2. Preencha `WAHA_URL`, `WAHA_API_KEY` e, se quiser, `WAHA_SESSION`.
-3. No PDV, em **Integrações → WhatsApp**, clique em conectar e leia o QR Code em *WhatsApp → Aparelhos conectados*.
-4. Edite os textos das mensagens por etapa em **Integrações → Atendimento e acompanhamento**.
+2. Preencha `WAHA_URL`, `WAHA_API_KEY`, `WAHA_SESSION` (se não for `default`), `INTEGRATION_STORE_SLUG` (o endereço da loja que recebe as conversas) e `WAHA_WEBHOOK_SECRET` (uma senha longa que você inventa).
+3. Aplique a migração `supabase/migrations/20261207150000_whatsapp_caixa_de_entrada.sql` (ou rode `supabase db push`).
+4. No PDV, em **Integrações → WhatsApp**, clique em conectar e leia o QR Code em *WhatsApp → Aparelhos conectados*.
+5. No WAHA, cadastre o webhook da sessão: URL `https://SEU-SITE/api/waha/webhook`, evento **`message.any`** e, em *HMAC*, a mesma senha de `WAHA_WEBHOOK_SECRET` (SHA-512). Publicou na Vercel? Use o cabeçalho personalizado `X-Webhook-Secret` com essa senha (a Vercel não repassa o corpo original que o HMAC assina); com Docker os dois jeitos funcionam.
+6. Edite os textos das mensagens por etapa e das respostas rápidas em **Integrações → Atendimento e acompanhamento**.
 
-O navegador nunca recebe a chave do WAHA: o PDV chama `/api/waha/send`, que exige login.
+O navegador nunca recebe a chave do WAHA: o PDV responde por `/api/waha/reply` e avisa por `/api/waha/send`, que exigem login. Só conversas individuais entram (grupos, canais e status são ignorados). Áudios, fotos e arquivos aparecem como aviso na conversa; abra no celular para ver. Sem Supabase, o menu WhatsApp abre em modo local, com um botão para simular mensagens de clientes.
 
 ### Meta (Pixel e API de Conversões) e Google Tag Manager
 
@@ -289,6 +315,8 @@ O editor em **Impressões** gera os modelos por setor e pode imprimir pelo diál
 | `index.html`, `app.js`, `features.js`, `dispatch.js`, `styles.css` | PDV |
 | `cloud.js`, `cloud-map.js` | login, sincronização e mapeamento com o Supabase |
 | `catalogo.html`, `catalogo.js`, `catalogo.css` | catálogo online público |
+| `whatsapp.js` | conversas do WhatsApp com resposta pelo PDV |
+| `catalogo-demo.js`, `demo-store.js` | modo demonstração do catálogo (sem Supabase) e loja de exemplo do modo local |
 | `entregador.*` | app do entregador (PWA) |
 | `print-layout.js`, `print-agent/` | comandas e agente de impressão |
 | `api/`, `lib/` | funções de servidor (formato Vercel, também servidas por `prod-server.mjs`) |
