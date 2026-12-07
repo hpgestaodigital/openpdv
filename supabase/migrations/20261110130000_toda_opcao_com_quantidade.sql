@@ -1,5 +1,5 @@
 -- Todo grupo com max_choices > 1 aceita repetir a mesma opção.
--- Ex.: em "escolha de 1 a 8 molhos", o cliente pode pedir 3x o mesmo molho.
+-- Ex.: num grupo "escolha de 1 a 3 itens", o cliente pode pedir 3x o mesmo item.
 do $mig$
 declare d text; n text;
 begin
