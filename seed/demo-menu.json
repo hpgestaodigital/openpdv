@@ -1,0 +1,570 @@
+{
+  "source": {
+    "origin": "Cardápio de exemplo fictício do OpenPDV. Troque pelos produtos da sua loja."
+  },
+  "store": {
+    "name": "Lanchonete Exemplo",
+    "address": "Rua Exemplo, 100",
+    "city": "Cidade Exemplo",
+    "state": "UF",
+    "theme_color": "#14B8A6",
+    "logo": "assets/brand/logo.svg",
+    "cover": "assets/brand/cover.svg"
+  },
+  "categories": [
+    {
+      "key": "lanches",
+      "name": "Lanches",
+      "sort": 0,
+      "enabled": true
+    },
+    {
+      "key": "porcoes",
+      "name": "Porções",
+      "sort": 1,
+      "enabled": true
+    },
+    {
+      "key": "combos",
+      "name": "Combos",
+      "sort": 2,
+      "enabled": true
+    },
+    {
+      "key": "bebidas",
+      "name": "Bebidas",
+      "sort": 3,
+      "enabled": true
+    },
+    {
+      "key": "sobremesas",
+      "name": "Sobremesas",
+      "sort": 4,
+      "enabled": true
+    }
+  ],
+  "option_groups": [
+    {
+      "key": "ponto",
+      "name": "Ponto da carne",
+      "min": 1,
+      "max": 1,
+      "calc_method": "1",
+      "items": [
+        {
+          "name": "Ao ponto",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 0
+        },
+        {
+          "name": "Bem passado",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 1
+        },
+        {
+          "name": "Mal passado",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 2
+        }
+      ]
+    },
+    {
+      "key": "adicionais",
+      "name": "Adicionais",
+      "min": 0,
+      "max": 4,
+      "calc_method": "1",
+      "items": [
+        {
+          "name": "Bacon",
+          "extra_price": 400,
+          "enabled": true,
+          "sort": 0
+        },
+        {
+          "name": "Queijo extra",
+          "extra_price": 300,
+          "enabled": true,
+          "sort": 1
+        },
+        {
+          "name": "Ovo",
+          "extra_price": 250,
+          "enabled": true,
+          "sort": 2
+        },
+        {
+          "name": "Cebola caramelizada",
+          "extra_price": 300,
+          "enabled": true,
+          "sort": 3
+        }
+      ]
+    },
+    {
+      "key": "molhos",
+      "name": "Molhos",
+      "min": 0,
+      "max": 3,
+      "calc_method": "1",
+      "items": [
+        {
+          "name": "Maionese da casa",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 0
+        },
+        {
+          "name": "Ketchup",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 1
+        },
+        {
+          "name": "Mostarda",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 2
+        },
+        {
+          "name": "Barbecue",
+          "extra_price": 150,
+          "enabled": true,
+          "sort": 3
+        }
+      ]
+    },
+    {
+      "key": "sabores",
+      "name": "Sabores do pastel",
+      "min": 1,
+      "max": 1,
+      "calc_method": "1",
+      "items": [
+        {
+          "name": "Carne",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 0
+        },
+        {
+          "name": "Queijo",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 1
+        },
+        {
+          "name": "Frango com catupiry",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 2
+        },
+        {
+          "name": "Pizza",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 3
+        }
+      ]
+    },
+    {
+      "key": "refri",
+      "name": "Refrigerante do combo",
+      "min": 1,
+      "max": 1,
+      "calc_method": "1",
+      "items": [
+        {
+          "name": "Cola",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 0
+        },
+        {
+          "name": "Guaraná",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 1
+        },
+        {
+          "name": "Laranja",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 2
+        },
+        {
+          "name": "Sem açúcar",
+          "extra_price": 0,
+          "enabled": true,
+          "sort": 3
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "key": "p1",
+      "name": "Hambúrguer clássico",
+      "description": "Pão, carne 150 g, queijo, alface e tomate.",
+      "category_key": "lanches",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Único",
+          "price": 2490,
+          "sort": 0
+        }
+      ],
+      "group_keys": [
+        "ponto",
+        "adicionais",
+        "molhos"
+      ],
+      "sort": 0
+    },
+    {
+      "key": "p2",
+      "name": "Cheeseburger duplo",
+      "description": "Duas carnes de 120 g, cheddar e picles.",
+      "category_key": "lanches",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Único",
+          "price": 3190,
+          "sort": 0
+        }
+      ],
+      "group_keys": [
+        "ponto",
+        "adicionais",
+        "molhos"
+      ],
+      "sort": 1
+    },
+    {
+      "key": "p3",
+      "name": "Sanduíche de frango",
+      "description": "Frango grelhado, queijo e salada.",
+      "category_key": "lanches",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Único",
+          "price": 2290,
+          "sort": 0
+        }
+      ],
+      "group_keys": [
+        "adicionais",
+        "molhos"
+      ],
+      "sort": 2
+    },
+    {
+      "key": "p4",
+      "name": "Pastel",
+      "description": "Massa crocante, recheio à escolha.",
+      "category_key": "lanches",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Médio",
+          "price": 1090,
+          "sort": 0
+        },
+        {
+          "name": "Grande",
+          "price": 1490,
+          "sort": 1
+        }
+      ],
+      "group_keys": [
+        "sabores"
+      ],
+      "sort": 3
+    },
+    {
+      "key": "p5",
+      "name": "Batata frita",
+      "description": "Batata palito sequinha.",
+      "category_key": "porcoes",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Pequena",
+          "price": 1290,
+          "sort": 0
+        },
+        {
+          "name": "Média",
+          "price": 1790,
+          "sort": 1
+        },
+        {
+          "name": "Grande",
+          "price": 2390,
+          "sort": 2
+        }
+      ],
+      "group_keys": [
+        "molhos"
+      ],
+      "sort": 4
+    },
+    {
+      "key": "p6",
+      "name": "Anéis de cebola",
+      "description": "Porção com 12 unidades.",
+      "category_key": "porcoes",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Único",
+          "price": 1890,
+          "sort": 0
+        }
+      ],
+      "group_keys": [
+        "molhos"
+      ],
+      "sort": 5
+    },
+    {
+      "key": "p7",
+      "name": "Combo clássico",
+      "description": "Hambúrguer clássico, batata pequena e refrigerante lata.",
+      "category_key": "combos",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Único",
+          "price": 3990,
+          "sort": 0
+        }
+      ],
+      "group_keys": [
+        "ponto",
+        "refri",
+        "molhos"
+      ],
+      "sort": 6
+    },
+    {
+      "key": "p8",
+      "name": "Combo família",
+      "description": "4 hambúrgueres clássicos, batata grande e refrigerante 2 L.",
+      "category_key": "combos",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Único",
+          "price": 11990,
+          "sort": 0
+        }
+      ],
+      "group_keys": [
+        "refri",
+        "molhos"
+      ],
+      "sort": 7
+    },
+    {
+      "key": "p9",
+      "name": "Refrigerante",
+      "description": "",
+      "category_key": "bebidas",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Lata 350 ml",
+          "price": 650,
+          "sort": 0
+        },
+        {
+          "name": "Garrafa 2 L",
+          "price": 1490,
+          "sort": 1
+        }
+      ],
+      "group_keys": [],
+      "sort": 8
+    },
+    {
+      "key": "p10",
+      "name": "Suco natural",
+      "description": "Laranja, limão ou maracujá.",
+      "category_key": "bebidas",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "400 ml",
+          "price": 990,
+          "sort": 0
+        }
+      ],
+      "group_keys": [],
+      "sort": 9
+    },
+    {
+      "key": "p11",
+      "name": "Água mineral",
+      "description": "",
+      "category_key": "bebidas",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "500 ml",
+          "price": 400,
+          "sort": 0
+        }
+      ],
+      "group_keys": [],
+      "sort": 10
+    },
+    {
+      "key": "p12",
+      "name": "Brownie",
+      "description": "Com calda de chocolate.",
+      "category_key": "sobremesas",
+      "enabled": true,
+      "variations": [
+        {
+          "name": "Único",
+          "price": 1190,
+          "sort": 0
+        }
+      ],
+      "group_keys": [],
+      "sort": 11
+    },
+    {
+      "key": "p13",
+      "name": "Milk-shake",
+      "description": "Chocolate, morango ou baunilha.",
+      "category_key": "sobremesas",
+      "enabled": false,
+      "variations": [
+        {
+          "name": "400 ml",
+          "price": 1690,
+          "sort": 0
+        }
+      ],
+      "group_keys": [],
+      "sort": 12
+    }
+  ],
+  "payment_types": [
+    {
+      "name": "Dinheiro",
+      "allows_change": true,
+      "on_the_arm": false,
+      "enabled": true,
+      "sort": 0
+    },
+    {
+      "name": "Pix",
+      "allows_change": false,
+      "on_the_arm": false,
+      "enabled": true,
+      "sort": 1
+    },
+    {
+      "name": "Cartão de crédito",
+      "allows_change": false,
+      "on_the_arm": false,
+      "enabled": true,
+      "sort": 2
+    },
+    {
+      "name": "Cartão de débito",
+      "allows_change": false,
+      "on_the_arm": false,
+      "enabled": true,
+      "sort": 3
+    },
+    {
+      "name": "Vale-refeição",
+      "allows_change": false,
+      "on_the_arm": false,
+      "enabled": true,
+      "sort": 4
+    },
+    {
+      "name": "Fiado",
+      "allows_change": false,
+      "on_the_arm": true,
+      "enabled": true,
+      "sort": 5
+    },
+    {
+      "name": "Pago Online",
+      "allows_change": false,
+      "on_the_arm": false,
+      "enabled": true,
+      "sort": 6
+    },
+    {
+      "name": "Pago - iFood",
+      "allows_change": false,
+      "on_the_arm": false,
+      "enabled": true,
+      "sort": 7
+    },
+    {
+      "name": "Pago Online - 99Food",
+      "allows_change": false,
+      "on_the_arm": false,
+      "enabled": true,
+      "sort": 8
+    }
+  ],
+  "districts": [
+    {
+      "name": "Centro",
+      "city": "Cidade Exemplo",
+      "fee": 500,
+      "courier_value": 400,
+      "enabled": true
+    },
+    {
+      "name": "Jardim das Flores",
+      "city": "Cidade Exemplo",
+      "fee": 700,
+      "courier_value": 500,
+      "enabled": true
+    },
+    {
+      "name": "Vila Nova",
+      "city": "Cidade Exemplo",
+      "fee": 700,
+      "courier_value": 500,
+      "enabled": true
+    },
+    {
+      "name": "Parque das Árvores",
+      "city": "Cidade Exemplo",
+      "fee": 900,
+      "courier_value": 600,
+      "enabled": true
+    },
+    {
+      "name": "Bairro Alto",
+      "city": "Cidade Exemplo",
+      "fee": 1000,
+      "courier_value": 700,
+      "enabled": true
+    },
+    {
+      "name": "Distrito Industrial",
+      "city": "Cidade Exemplo",
+      "fee": 1200,
+      "courier_value": 800,
+      "enabled": true
+    }
+  ]
+}

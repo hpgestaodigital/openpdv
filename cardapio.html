@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#14B8A6">
+  <title>Cardápio · {marca}</title>
+  <meta name="description" content="Cardápio digital: peça online para entrega ou retirada.">
+  <meta property="og:title" content="Cardápio digital">
+  <meta property="og:description" content="Peça online para entrega ou retirada.">
+  <meta property="og:image" content="/assets/brand/cover.svg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/brand/logo.svg" data-brand-src="logo" data-prefix="/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/cardapio.css">
+</head>
+<body>
+  <a class="skip" href="#menu">Ir para o cardápio</a>
+  <div id="app" aria-live="polite"><div class="skel" aria-label="Carregando o cardápio"><i class="a"></i><i class="b"></i><i class="c"></i></div></div>
+  <noscript><p class="boot">Para pedir, ative o JavaScript do navegador.</p></noscript>
+  <div id="sheet" class="sheet-root" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/vendor/supabase.js"></script>
+  <script src="/config.js"></script>
+  <script src="/cardapio.js"></script>
+</body>
+</html>

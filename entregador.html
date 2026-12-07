@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2422">
+  <title>{marca} · Entregas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../assets/brand/logo.svg" data-brand-src="logo" data-prefix="../">
+  <link rel="apple-touch-icon" href="../assets/brand/logo.svg" data-brand-src="logo" data-prefix="../">
+  <link rel="stylesheet" href="entregador.css">
+</head>
+<body>
+  <header class="top">
+    <img src="../assets/brand/logo.svg" data-brand-src="logo" data-prefix="../" alt="" width="36" height="36">
+    <div class="top-text"><strong><span data-brand="name">OpenPDV</span> Entregas</strong><span id="who">Entre com seu celular</span></div>
+    <button id="logout" class="ghost" hidden>Sair</button>
+  </header>
+
+  <main>
+    <section id="loginView" class="card" hidden>
+      <h1>Entrar</h1>
+      <form id="loginForm" novalidate>
+        <label>Celular com DDD<input id="phone" inputmode="tel" autocomplete="username" placeholder="(11) 90000-0000" required></label>
+        <label>Senha<input id="password" type="password" autocomplete="current-password" required></label>
+        <p id="loginError" class="error" role="alert"></p>
+        <button class="primary full" type="submit">Entrar</button>
+      </form>
+      <p class="muted">A senha é criada pela loja em Despacho e motoboys → Acesso ao app.</p>
+    </section>
+
+    <section id="appView" hidden>
+      <div class="gps card">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="gps-text"><strong>Minha localização</strong><span id="gpsState" class="muted">desligada · a loja não vê onde você está</span></div>
+        <button id="gpsToggle" class="dark">Ligar</button>
+      </div>
+      <div class="bar">
+        <h1>Minhas entregas <span id="count" class="pill">0</span></h1>
+        <button id="refresh" class="ghost">Atualizar</button>
+      </div>
+      <a id="routeAll" class="btn primary route-all" target="_blank" rel="noopener" hidden>Rota com todas as entregas</a>
+      <div id="list" aria-live="polite"></div>
+      <p id="updated" class="muted center"></p>
+    </section>
+  </main>
+
+  <div id="toast" role="status" hidden></div>
+  <script src="../vendor/supabase.js"></script>
+  <script src="../config.js"></script>
+  <script src="entregador.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Entregas",
+  "short_name": "Entregas",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b2422",
+  "theme_color": "#0b2422",
+  "icons": [{ "src": "../assets/brand/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

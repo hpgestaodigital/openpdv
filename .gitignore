@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+publish/out/
+.vercel/
+supabase/.temp/
+.env.local
+.vercel
+.env*
+tests/columns-used.json
+.claude/
+!.env.example

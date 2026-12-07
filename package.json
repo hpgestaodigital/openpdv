@@ -1,0 +1,14 @@
+{
+  "name": "openpdv",
+  "version": "0.1.0",
+  "description": "PDV web para restaurantes e lanchonetes: pedidos em kanban, cardápio digital, caixa, despacho e integrações opcionais.",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "dev": "node serve.mjs 5173",
+    "build": "node --env-file-if-exists=.env publish/build.mjs",
+    "start": "node --env-file-if-exists=.env publish/build.mjs && node --env-file-if-exists=.env prod-server.mjs",
+    "test": "node tests/cloud-map.test.mjs && node tests/asaas-api.test.cjs && node tests/food99-api.test.cjs && node tests/ifood-api.test.cjs && node --test tests/print-layout.test.cjs"
+  }
+}
