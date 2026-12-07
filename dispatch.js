@@ -112,10 +112,9 @@
       if (m) state.markers.set(`p${s.id}`, m);
     });
     if (ui.showRoutes) d.routes.forEach((r, ri) => {
-      const color = COLORS[ri % COLORS.length]; const path = [];
-      if (state.origin) path.push(state.origin);
-      (r.sale_ids || []).forEach((id, i) => { const s = d.byId.get(Number(id)); const m = s && mk(s, i + 1, color, state.focusId === r.id, 300); if (m) { state.markers.set(`r${r.id}-${id}`, m); path.push(s.delivery_coordinates); } });
-      if (path.length > 1) state.lines.push(new g.Polyline({ map, path, strokeColor: color, strokeWeight: state.focusId === r.id ? 5 : 3, strokeOpacity: .85 }));
+      const color = COLORS[ri % COLORS.length];
+      (r.sale_ids || []).forEach((id, i) => { const s = d.byId.get(Number(id)); const m = s && mk(s, i + 1, color, state.focusId === r.id, 300); if (m) state.markers.set(`r${r.id}-${id}`, m); });
+      // sem linha ligando as paradas: uma reta entre os pontos não é o trajeto real; a ordem aparece no número de cada parada
     });
     if (state.origin) { bounds.extend(state.origin); any = true; }
     if (any && !state.fitted) { map.fitBounds(bounds, 64); if (map.getZoom() > 16) map.setZoom(16); state.fitted = true; }
@@ -126,15 +125,14 @@
   function drawStaticMap(holder) {
     const c = state.ctx; const d = data();
     const loja = c.cfg.storeLatLng && Number.isFinite(Number(c.cfg.storeLatLng.lat)) ? { lat: Number(c.cfg.storeLatLng.lat), lng: Number(c.cfg.storeLatLng.lng) } : null;
-    const pins = []; const lines = [];
+    const pins = [];
     d.pending.filter(hasPoint).forEach((s) => {
       const sel = state.selected.has(Number(s.id)); const kind = d.type(s);
       pins.push({ sale: s, label: `#${s.number}`, color: sel ? '#111827' : kind === 'scheduled' ? '#6D28D9' : kind === 'waiting' ? '#D97706' : '#DC2626', big: sel });
     });
     if (ui.showRoutes) d.routes.forEach((r, ri) => {
-      const color = COLORS[ri % COLORS.length]; const path = loja ? [loja] : [];
-      (r.sale_ids || []).forEach((id, i) => { const s = d.byId.get(Number(id)); if (hasPoint(s)) { pins.push({ sale: s, label: String(i + 1), color, big: state.focusId === r.id }); path.push(s.delivery_coordinates); } });
-      if (path.length > 1) lines.push({ path, color, wide: state.focusId === r.id });
+      const color = COLORS[ri % COLORS.length];
+      (r.sale_ids || []).forEach((id, i) => { const s = d.byId.get(Number(id)); if (hasPoint(s)) { pins.push({ sale: s, label: String(i + 1), color, big: state.focusId === r.id }); } });
     });
     const pts = [...pins.map((p) => p.sale.delivery_coordinates), ...(loja ? [loja] : [])];
     if (!pts.length) {
@@ -142,10 +140,9 @@
       return;
     }
     const W = Math.round(holder.clientWidth) || 1000, H = Math.round(holder.clientHeight) || 760; const m = c.tileMap(pts, W, H, 90, 16); const P = m.project;
-    const line = (l) => { const ps = l.path.map(P); const dd = ps.map((p, i) => `${i ? 'L' : 'M'} ${p.x} ${p.y}`).join(' '); return `<path d="${dd}" fill="none" stroke="#fff" stroke-width="${l.wide ? 11 : 9}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${dd}" fill="none" stroke="${l.color}" stroke-width="${l.wide ? 6 : 4}" stroke-linecap="round" stroke-linejoin="round"/>`; };
     const pin = (p) => { const q = P(p.sale.delivery_coordinates); const r = p.big ? 17 : 14; return `<g class="dsp-pin" data-sale="${p.sale.id}" role="button" tabindex="0" aria-label="Pedido #${p.sale.number} ${c.esc(d.name(p.sale))}"><title>#${p.sale.number} ${c.esc(d.name(p.sale))}</title><circle cx="${q.x}" cy="${q.y}" r="${r}" fill="${p.color}" stroke="#fff" stroke-width="3"/><text x="${q.x}" y="${q.y + 4}" text-anchor="middle" fill="#fff" font-size="${p.big ? 13 : 11}" font-weight="700">${c.esc(p.label)}</text></g>`; };
     const store = loja ? (() => { const q = P(loja); return `<g><title>${c.esc((window.OPENPDV_CONFIG?.brand?.name) || 'Loja')} (loja)</title><rect x="${q.x - 15}" y="${q.y - 15}" width="30" height="30" rx="8" fill="#042F2E" stroke="#fff" stroke-width="3"/><text x="${q.x}" y="${q.y + 5}" text-anchor="middle" fill="#5EEAD4" font-size="14" font-weight="800">L</text></g>`; })() : '';
-    holder.innerHTML = `<svg class="dsp-static${m.tiles ? ' with-tiles' : ''}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa do despacho">${m.tiles}${lines.map(line).join('')}${store}${pins.map(pin).join('')}${m.attribution}</svg>`;
+    holder.innerHTML = `<svg class="dsp-static${m.tiles ? ' with-tiles' : ''}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa do despacho">${m.tiles}${store}${pins.map(pin).join('')}${m.attribution}</svg>`;
     holder.onclick = (event) => { const g = event.target.closest('[data-sale]'); if (!g) return; const id = Number(g.dataset.sale); state.ctx.focus && state.ctx.focus(id); toggleSelect(id, true); };
   }
   function panTo(sale) { const map = state.map; if (map && hasPoint(sale)) { map.panTo(sale.delivery_coordinates); if (map.getZoom() < 15) map.setZoom(15); } }

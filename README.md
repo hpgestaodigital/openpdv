@@ -63,7 +63,7 @@ O **OpenPDV** é um sistema de ponto de venda e gestão de pedidos para **qualqu
     <td colspan="3"><img src="docs/assets/tela-entregadores-cadastro.png" alt="Cadastro e equipe de entregadores"><br><sub><b>Cadastro da equipe</b>: veículo, placa, diária ou turno, entregador padrão, último GPS (abre no mapa) e criação do acesso ao app.</sub></td>
   </tr>
   <tr>
-    <td colspan="3"><img src="docs/assets/tela-despacho-mapa.png" alt="Mapa do despacho com pedidos e rota"><br><sub><b>Mapa do despacho</b>: pedidos pendentes coloridos por etapa, a loja e as rotas montadas com a ordem das paradas. Sem chave do Google, usa OpenStreetMap; clique no pino para selecionar o pedido.</sub></td>
+    <td colspan="3"><img src="docs/assets/tela-despacho-mapa.png" alt="Mapa do despacho com os pedidos numerados"><br><sub><b>Mapa do despacho</b>: pedidos pendentes coloridos por etapa, a loja e as paradas de cada rota numeradas na ordem de entrega. Sem chave do Google, usa OpenStreetMap; clique no pino para selecionar o pedido.</sub></td>
   </tr>
 </table>
 
